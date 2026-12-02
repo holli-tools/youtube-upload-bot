@@ -288,12 +288,31 @@ def test_email_notifications_resend_mock(monkeypatch: pytest.MonkeyPatch) -> Non
         tags=("shorts",),
         privacy_status=PrivacyStatus.PUBLIC,
     )
-    assert channel.send_upload_success(res, profile_name="shorts", remaining_in_queue=4)
+    assert channel.send_upload_success(
+        res,
+        profile_name="shorts",
+        remaining_in_queue=4,
+        channel_label="Travel Vlogs (owner@example.com)",
+    )
     assert len(sent_payloads) == 1
     assert "Nice &lt;Clip&gt;" in sent_payloads[0]["html"]
+    assert "Travel Vlogs (owner@example.com)" in sent_payloads[0]["html"]
+    assert "YouTube Short" in sent_payloads[0]["html"]
     assert "https://youtube.com/shorts/yt_1" in sent_payloads[0]["html"]
     assert "https://ytbot.streamlit.app?view=history" in sent_payloads[0]["html"]
     assert "token=" not in sent_payloads[0]["html"]
+
+    # Leer-Queue-Mail nennt Kanal klar (nie 'auto') und verlinkt direkt auf die Queue-Startseite
+    assert channel.send_empty_queue_notice(
+        "auto",
+        channel_label="Demo - Travel (creator@example.com)",
+    )
+    empty_mail = sent_payloads[-1]
+    assert "Demo - Travel (creator@example.com)" in empty_mail["subject"]
+    assert "Demo - Travel (creator@example.com)" in empty_mail["html"]
+    assert "Für <b>auto</b>" not in empty_mail["html"]
+    assert "https://ytbot.streamlit.app'" in empty_mail["html"]
+    assert "?view=history" not in empty_mail["html"]
 
     # Test-E-Mail gibt bei Resend HTTP 403 die verständliche API-Fehlermeldung ohne Key-Leak zurück
     monkeypatch.setattr(
