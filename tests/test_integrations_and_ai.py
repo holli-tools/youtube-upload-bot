@@ -346,6 +346,27 @@ def test_email_notifications_resend_mock(monkeypatch: pytest.MonkeyPatch) -> Non
     assert "re_test_key" not in detail
 
 
+def test_email_channel_logs_warning_when_resend_key_missing(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    settings = AppSettings(
+        email_provider="resend",
+        resend_api_key="",
+        email_to="demo.account@example.com",
+        notify_on_upload=True,
+    )
+    channel = EmailNotificationChannel(settings)
+    with caplog.at_level("WARNING", logger="src.notifications.email_channel"):
+        sent = channel.send_empty_queue_notice("auto", channel_label="Travel Vlogs")
+
+    assert sent is False
+    assert any(
+        "de***@example.com" in rec.message and "RESEND" in rec.message and rec.levelname == "WARNING"
+        for rec in caplog.records
+    )
+    assert all("demo.account@example.com" not in rec.message for rec in caplog.records)
+
+
 def test_ai_brain_video_metadata_generator_calls_analyze_video_structured(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
