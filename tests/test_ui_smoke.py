@@ -156,6 +156,7 @@ def test_ui_modules_and_formatters_smoke() -> None:
     assert "ytbot-scroll-top-btn" in floating_top._FLOATING_TOP_JS
     assert "ytbot-schedule-pill" in styles._APP_CSS
     assert "ytbot_header_bar" in styles._APP_CSS
+    assert '[role="radiogroup"]' in styles._APP_CSS
     assert callable(floating_top.render_floating_scroll_top)
     assert callable(queue_dnd.render_draggable_queue_list)
     assert "sync_busy_overlay()" in Path("src/ui/app.py").read_text(encoding="utf-8")

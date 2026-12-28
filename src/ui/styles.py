@@ -862,6 +862,21 @@ _APP_CSS = """
             grid-column: 2 !important;
             grid-row: 1 !important;
         }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1),
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
+            align-self: center !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stVerticalBlock"] {
+            justify-content: center !important;
+            gap: 0 !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stElementContainer"],
+        .st-key-ytbot_header_bar [data-testid="stMarkdownContainer"] {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
         .ytbot-nav-shell-inner {
             padding: 0.6rem 0.7rem 2.5rem 0.7rem;
         }
@@ -886,6 +901,12 @@ _APP_CSS = """
             padding: 0.2rem 0.6rem !important;
             font-size: 0.78rem !important;
             white-space: nowrap !important;
+        }
+        .st-key-ytbot_top_logout_btn button p,
+        .st-key-q_clear_all_btn button p {
+            font-size: 0.78rem !important;
+            line-height: 1.2 !important;
+            margin: 0 !important;
         }
         .ytbot-queue-hint {
             font-size: 0.72rem;
@@ -915,6 +936,7 @@ _APP_CSS = """
             display: none;
         }
         .st-key-ytbot_nav_tabs [data-testid="stButtonGroup"],
+        .st-key-ytbot_nav_tabs [role="radiogroup"],
         .st-key-ytbot_nav_tabs [data-baseweb="button-group"] {
             display: flex !important;
             flex-wrap: nowrap !important;
@@ -923,12 +945,25 @@ _APP_CSS = """
             width: 100% !important;
             gap: 2px !important;
         }
+        .st-key-ytbot_nav_tabs [role="radiogroup"]::-webkit-scrollbar {
+            display: none;
+        }
         .st-key-ytbot_nav_tabs button {
-            flex: 1 0 auto !important;
+            flex: 1 1 0 !important;
+            min-width: fit-content !important;
             white-space: nowrap !important;
-            font-size: 0.73rem !important;
-            padding: 0.28rem 0.38rem !important;
+            font-size: 0.71rem !important;
+            padding: 0.28rem 0.34rem !important;
             min-height: 36px !important;
+        }
+        .st-key-ytbot_nav_tabs button p,
+        .st-key-ytbot_nav_tabs button [data-testid="stMarkdownContainer"] {
+            font-size: 0.71rem !important;
+            line-height: 1.2 !important;
+            margin: 0 !important;
+        }
+        .st-key-ytbot_nav_tabs button [data-testid="stIconEmoji"] {
+            font-size: 0.76rem !important;
         }
         button,
         a[data-testid="stBaseButton-primary"],
