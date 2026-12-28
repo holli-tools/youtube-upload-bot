@@ -1261,6 +1261,7 @@ def test_consume_pending_queue_reorder_and_dnd_js_mechanics(
     assert "ytq-saving" not in QUEUE_DND_JS
     assert "ytq-schedule--today" in QUEUE_DND_JS
     assert "ytq-schedule--tomorrow" in QUEUE_DND_JS
+    assert "isNext && urgency" not in QUEUE_DND_JS
     assert "ytq-confirm-group" in QUEUE_DND_JS
     assert "openDeleteConfirm" in QUEUE_DND_JS
 

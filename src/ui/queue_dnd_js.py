@@ -220,7 +220,7 @@ function triggerBusyOverlay() {
   } catch (_) {}
 }
 
-function renderScheduleIntoElement(schedEl, slot, autoUploadEnabled, isNext) {
+function renderScheduleIntoElement(schedEl, slot, autoUploadEnabled) {
   if (!schedEl) return;
   schedEl.textContent = "";
   if (autoUploadEnabled && slot) {
@@ -231,8 +231,8 @@ function renderScheduleIntoElement(schedEl, slot, autoUploadEnabled, isNext) {
       else if (baseText.indexOf("Morgen") === 0) urgency = "tomorrow";
     }
     let schedCls = "ytq-schedule";
-    if (isNext && urgency === "today") schedCls += " ytq-schedule--today";
-    else if (isNext && urgency === "tomorrow") schedCls += " ytq-schedule--tomorrow";
+    if (urgency === "today") schedCls += " ytq-schedule--today";
+    else if (urgency === "tomorrow") schedCls += " ytq-schedule--tomorrow";
     schedEl.className = schedCls;
     const schedLabel = document.createElement("span");
     schedLabel.textContent = "Up: " + String(slot.uploadBase || "");
@@ -350,10 +350,10 @@ function ensureSkipButton(card, shouldShow) {
   }
 }
 
-function applySlotScheduleToCard(card, slot, autoUploadEnabled, isNext) {
+function applySlotScheduleToCard(card, slot, autoUploadEnabled) {
   const dateIso = slot && slot.schedDateIso ? String(slot.schedDateIso) : "";
   card.setAttribute("data-sched-date-iso", dateIso);
-  renderScheduleIntoElement(card.querySelector(".ytq-schedule"), slot, autoUploadEnabled, isNext);
+  renderScheduleIntoElement(card.querySelector(".ytq-schedule"), slot, autoUploadEnabled);
   ensureSkipButton(card, Boolean(autoUploadEnabled && dateIso));
 }
 
@@ -362,7 +362,7 @@ function applySlotSchedules(root) {
   const autoUploadEnabled = Boolean(root.__ytqAutoUploadEnabled);
   const cards = getCards(root);
   for (let i = 0; i < cards.length; i += 1) {
-    applySlotScheduleToCard(cards[i], slots[i] || null, autoUploadEnabled, i === 0);
+    applySlotScheduleToCard(cards[i], slots[i] || null, autoUploadEnabled);
   }
   refreshCountdowns(root);
 }
@@ -461,7 +461,7 @@ function updateCardElement(card, item, position, autoUploadEnabled) {
   const delBtn = card.querySelector(".ytq-btn--danger");
   if (delBtn) delBtn.setAttribute("aria-label", "Video löschen: " + filename);
 
-  applySlotScheduleToCard(card, item, autoUploadEnabled, isNext);
+  applySlotScheduleToCard(card, item, autoUploadEnabled);
 }
 
 function buildCard(item, position, autoUploadEnabled) {
@@ -503,7 +503,7 @@ function buildCard(item, position, autoUploadEnabled) {
   info.appendChild(meta);
 
   const sched = document.createElement("div");
-  renderScheduleIntoElement(sched, item, autoUploadEnabled, position === 1);
+  renderScheduleIntoElement(sched, item, autoUploadEnabled);
   info.appendChild(sched);
   card.appendChild(info);
 
