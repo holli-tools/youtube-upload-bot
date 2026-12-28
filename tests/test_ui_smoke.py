@@ -155,6 +155,7 @@ def test_ui_modules_and_formatters_smoke() -> None:
     assert "ytbot-scroll-top-btn" in styles._APP_CSS
     assert "ytbot-scroll-top-btn" in floating_top._FLOATING_TOP_JS
     assert "ytbot-schedule-pill" in styles._APP_CSS
+    assert "ytbot_header_bar" in styles._APP_CSS
     assert callable(floating_top.render_floating_scroll_top)
     assert callable(queue_dnd.render_draggable_queue_list)
     assert "sync_busy_overlay()" in Path("src/ui/app.py").read_text(encoding="utf-8")
@@ -1278,11 +1279,20 @@ def test_consume_pending_queue_reorder_and_dnd_js_mechanics(
     assert "ytq-schedule--today" in QUEUE_DND_JS
     assert "ytq-schedule--tomorrow" in QUEUE_DND_JS
     assert "isNext && urgency" not in QUEUE_DND_JS
+    assert "ytq-meta-wrap" in QUEUE_DND_JS
+    assert "ytq-meta-res" in QUEUE_DND_JS
+    assert "ytq-location" in QUEUE_DND_JS
+    assert "ytq-schedule-label" in QUEUE_DND_JS
     assert "ytq-confirm-group" in QUEUE_DND_JS
     assert "openDeleteConfirm" in QUEUE_DND_JS
 
     assert ".ytq-schedule--today" in QUEUE_DND_CSS
     assert ".ytq-schedule--tomorrow" in QUEUE_DND_CSS
+    assert "grid-template-areas" in QUEUE_DND_CSS
+    assert ".ytq-meta-wrap" in QUEUE_DND_CSS
+    assert ".ytq-meta-res" in QUEUE_DND_CSS
+    assert ".ytq-location" in QUEUE_DND_CSS
+    assert ".ytq-schedule-label" in QUEUE_DND_CSS
     assert ".ytq-confirm-group" in QUEUE_DND_CSS
     badge_next_block = QUEUE_DND_CSS.split(".ytq-badge--next {", 1)[1].split("}", 1)[0]
     assert "#FF8FA3" not in badge_next_block

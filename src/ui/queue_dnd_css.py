@@ -28,8 +28,12 @@ QUEUE_DND_CSS = """
     position: relative;
     display: grid;
     grid-template-columns: 28px 66px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "grip thumb info actions"
+        "grip thumb sched actions";
     align-items: center;
-    gap: 14px;
+    gap: 5px 14px;
     padding: 12px 14px 12px 10px;
     border-radius: 14px;
     background: rgba(17, 23, 38, 0.84);
@@ -90,6 +94,7 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-grip {
+    grid-area: grip;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -113,6 +118,7 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-thumb {
+    grid-area: thumb;
     position: relative;
     display: flex;
     align-items: center;
@@ -198,9 +204,10 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-info {
+    grid-area: info;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
 }
 
@@ -209,7 +216,7 @@ QUEUE_DND_CSS = """
     align-items: center;
     gap: 8px;
     min-width: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .ytq-badge {
@@ -245,21 +252,59 @@ QUEUE_DND_CSS = """
     min-width: 0;
 }
 
-.ytq-meta {
+.ytq-meta-wrap {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
     font-size: 0.78rem;
     line-height: 1.35;
     color: #94A3B8;
     font-variant-numeric: tabular-nums;
+}
+
+.ytq-meta-tech {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
+.ytq-meta-item {
+    white-space: nowrap;
+}
+
+.ytq-meta-item + .ytq-meta-item::before {
+    content: "•";
+    margin: 0 5px;
+    opacity: 0.55;
+}
+
+.ytq-location {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ytq-location::before {
+    content: "•";
+    margin: 0 6px;
+    opacity: 0.55;
+}
+
 .ytq-schedule {
+    grid-area: sched;
     display: inline-flex;
     align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     gap: 6px;
     width: fit-content;
     max-width: 100%;
+    overflow: hidden;
     padding: 3px 9px;
     border-radius: 999px;
     font-size: 0.76rem;
@@ -268,6 +313,13 @@ QUEUE_DND_CSS = """
     color: #E2E8F0;
     background: rgba(30, 41, 59, 0.72);
     border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.ytq-schedule-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
 }
 
 .ytq-schedule--paused {
@@ -290,6 +342,8 @@ QUEUE_DND_CSS = """
 .ytq-timer {
     color: #FBBF24;
     font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .ytq-timer--due {
@@ -297,6 +351,7 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-actions {
+    grid-area: actions;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -385,75 +440,149 @@ QUEUE_DND_CSS = """
 
 @container (max-width: 640px) {
     .ytq-card {
-        grid-template-columns: 32px 54px minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: 10px 10px;
-        padding: 10px 12px 10px 6px;
+        grid-template-columns: 24px 50px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "grip thumb info"
+            "grip sched sched"
+            "grip actions actions";
+        gap: 7px 9px;
+        padding: 9px 10px 9px 4px;
     }
     .ytq-grip {
-        grid-column: 1;
-        grid-row: 1 / 3;
-        min-width: 32px;
+        min-width: 24px;
     }
     .ytq-thumb {
-        grid-column: 2;
-        grid-row: 1;
-        width: 54px;
-        height: 68px;
+        width: 50px;
+        height: 62px;
+        border-radius: 9px;
     }
-    .ytq-info {
-        grid-column: 3;
-        grid-row: 1;
+    .ytq-filename {
+        font-size: 0.88rem;
+    }
+    .ytq-badge {
+        font-size: 0.68rem;
+        padding: 1px 7px;
+    }
+    .ytq-meta-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+    }
+    .ytq-meta-tech {
+        max-width: 100%;
+    }
+    .ytq-meta-res {
+        display: none;
+    }
+    .ytq-location {
+        max-width: 100%;
+    }
+    .ytq-location::before {
+        content: none;
+        margin: 0;
+    }
+    .ytq-schedule {
+        font-size: 0.72rem;
+        padding: 3px 9px;
+        gap: 5px;
     }
     .ytq-actions {
-        grid-column: 2 / 4;
-        grid-row: 2;
-        justify-content: flex-end;
-        padding-top: 2px;
+        justify-content: space-between;
+        padding-top: 7px;
         border-top: 1px solid rgba(148, 163, 184, 0.1);
     }
     .ytq-btn {
-        min-height: 40px;
+        min-height: 36px;
+        font-size: 0.75rem;
+        padding: 0 10px;
+    }
+    .ytq-btn--skip {
+        flex: 1 1 auto;
     }
     .ytq-btn--icon {
-        width: 40px;
+        width: 36px;
+        padding: 0;
+    }
+    .ytq-confirm-group {
+        width: 100%;
+        justify-content: flex-end;
     }
 }
 
 @media (max-width: 640px) {
     .ytq-card {
-        grid-template-columns: 32px 54px minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: 10px 10px;
-        padding: 10px 12px 10px 6px;
+        grid-template-columns: 24px 50px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "grip thumb info"
+            "grip sched sched"
+            "grip actions actions";
+        gap: 7px 9px;
+        padding: 9px 10px 9px 4px;
     }
     .ytq-grip {
-        grid-column: 1;
-        grid-row: 1 / 3;
-        min-width: 32px;
+        min-width: 24px;
     }
     .ytq-thumb {
-        grid-column: 2;
-        grid-row: 1;
-        width: 54px;
-        height: 68px;
+        width: 50px;
+        height: 62px;
+        border-radius: 9px;
     }
-    .ytq-info {
-        grid-column: 3;
-        grid-row: 1;
+    .ytq-filename {
+        font-size: 0.88rem;
+    }
+    .ytq-badge {
+        font-size: 0.68rem;
+        padding: 1px 7px;
+    }
+    .ytq-meta-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+    }
+    .ytq-meta-tech {
+        max-width: 100%;
+    }
+    .ytq-meta-res {
+        display: none;
+    }
+    .ytq-location {
+        max-width: 100%;
+    }
+    .ytq-location::before {
+        content: none;
+        margin: 0;
+    }
+    .ytq-schedule {
+        font-size: 0.72rem;
+        padding: 3px 9px;
+        gap: 5px;
     }
     .ytq-actions {
-        grid-column: 2 / 4;
-        grid-row: 2;
-        justify-content: flex-end;
-        padding-top: 2px;
+        justify-content: space-between;
+        padding-top: 7px;
         border-top: 1px solid rgba(148, 163, 184, 0.1);
     }
     .ytq-btn {
-        min-height: 40px;
+        min-height: 36px;
+        font-size: 0.75rem;
+        padding: 0 10px;
+    }
+    .ytq-btn--skip {
+        flex: 1 1 auto;
     }
     .ytq-btn--icon {
-        width: 40px;
+        width: 36px;
+        padding: 0;
+    }
+    .ytq-confirm-group {
+        width: 100%;
+        justify-content: flex-end;
     }
 }
 
