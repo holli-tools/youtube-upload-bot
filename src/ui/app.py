@@ -177,44 +177,45 @@ def _render_top_shell(
     current_account: GoogleAccountRecord,
     accounts: list[GoogleAccountRecord],
 ) -> tuple[str, GoogleAccountRecord]:
-    col_brand, col_switcher, col_logout = st.columns(
-        [1.8, 2.5, 0.9],
-        vertical_alignment="center",
-    )
-    col_brand.markdown(
-        f'<div class="ytbot-brand">'
-        f'<span class="ytbot-brand-mark" aria-hidden="true">▶</span>'
-        f'<span>YouTube-Upload-Bot</span>'
-        f'<span class="ytbot-ver">v{__version__}</span>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
+    with st.container(key="ytbot_header_bar"):
+        col_brand, col_switcher, col_logout = st.columns(
+            [1.8, 2.5, 0.9],
+            vertical_alignment="center",
+        )
+        col_brand.markdown(
+            f'<div class="ytbot-brand">'
+            f'<span class="ytbot-brand-mark" aria-hidden="true">▶</span>'
+            f'<span>YouTube-Upload-Bot</span>'
+            f'<span class="ytbot-ver">v{__version__}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
-    account_ids = [acc.account_id for acc in accounts] or [current_account.account_id]
-    account_map = {acc.account_id: acc for acc in accounts}
-    account_map.setdefault(current_account.account_id, current_account)
+        account_ids = [acc.account_id for acc in accounts] or [current_account.account_id]
+        account_map = {acc.account_id: acc for acc in accounts}
+        account_map.setdefault(current_account.account_id, current_account)
 
-    switcher_val = st.session_state.get(_ACCOUNT_SWITCHER_KEY)
-    last_synced = st.session_state.get(_LAST_SYNCED_ACCOUNT_KEY)
-    if (
-        switcher_val not in account_ids
-        or last_synced != current_account.account_id
-    ):
-        st.session_state[_ACCOUNT_SWITCHER_KEY] = current_account.account_id
-        st.session_state[_LAST_SYNCED_ACCOUNT_KEY] = current_account.account_id
+        switcher_val = st.session_state.get(_ACCOUNT_SWITCHER_KEY)
+        last_synced = st.session_state.get(_LAST_SYNCED_ACCOUNT_KEY)
+        if (
+            switcher_val not in account_ids
+            or last_synced != current_account.account_id
+        ):
+            st.session_state[_ACCOUNT_SWITCHER_KEY] = current_account.account_id
+            st.session_state[_LAST_SYNCED_ACCOUNT_KEY] = current_account.account_id
 
-    selected_account_id = col_switcher.selectbox(
-        "Aktives Konto",
-        options=account_ids,
-        format_func=lambda aid: _format_account_option(account_map[aid]),
-        label_visibility="collapsed",
-        key=_ACCOUNT_SWITCHER_KEY,
-    )
-    logout_clicked = col_logout.button(
-        "🚪 Abmelden",
-        width="stretch",
-        key="ytbot_top_logout_btn",
-    )
+        selected_account_id = col_switcher.selectbox(
+            "Aktives Konto",
+            options=account_ids,
+            format_func=lambda aid: _format_account_option(account_map[aid]),
+            label_visibility="collapsed",
+            key=_ACCOUNT_SWITCHER_KEY,
+        )
+        logout_clicked = col_logout.button(
+            "🚪 Abmelden",
+            width="stretch",
+            key="ytbot_top_logout_btn",
+        )
 
     if logout_clicked:
         clear_google_login_session(repository, settings=global_settings)

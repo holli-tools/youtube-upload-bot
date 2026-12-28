@@ -824,25 +824,81 @@ _APP_CSS = """
         line-height: 1;
     }
 
+    .ytbot-meta-nowrap {
+        white-space: nowrap;
+    }
+
     @media (max-width: 768px) {
         .block-container,
         [data-testid="stMainBlockContainer"] {
-            padding-top: calc(2.35rem + env(safe-area-inset-top, 0px)) !important;
+            padding-top: calc(3.35rem + env(safe-area-inset-top, 0px)) !important;
             padding-bottom: 4.5rem !important;
-            padding-left: 0.8rem !important;
-            padding-right: 0.8rem !important;
+            padding-left: 0.7rem !important;
+            padding-right: 0.7rem !important;
+        }
+        .st-key-ytbot_top_shell [data-testid="stVerticalBlock"] {
+            gap: 0.5rem !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            gap: 0.45rem 0.5rem !important;
+            align-items: center !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+            width: auto !important;
+            min-width: 0 !important;
+            flex: none !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(1) {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
+            grid-column: 1 / -1 !important;
+            grid-row: 2 !important;
+        }
+        .st-key-ytbot_header_bar [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
         }
         .ytbot-nav-shell-inner {
-            padding: 0.6rem 0.8rem 2.5rem 0.8rem;
+            padding: 0.6rem 0.7rem 2.5rem 0.7rem;
         }
         .ytbot-brand {
-            font-size: 1.05rem;
+            font-size: 0.96rem;
+            gap: 0.36rem;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+        .ytbot-brand-mark {
+            width: 24px;
+            height: 19px;
+            font-size: 0.65rem;
+        }
+        .ytbot-ver {
+            font-size: 0.68rem;
+            padding: 1px 6px;
+        }
+        .st-key-ytbot_top_logout_btn button,
+        .st-key-q_clear_all_btn button {
+            min-height: 34px !important;
+            padding: 0.2rem 0.6rem !important;
+            font-size: 0.78rem !important;
+            white-space: nowrap !important;
+        }
+        .ytbot-queue-hint {
+            font-size: 0.72rem;
+            margin: -0.15rem 0 0.35rem 0;
         }
         .ytbot-hist-thumb-link,
         .ytbot-hist-thumb-wrap,
         .ytbot-hist-thumb-empty {
             width: 68px;
             height: 46px;
+        }
+        .ytbot-hist-views {
+            justify-content: flex-start;
         }
         .ytbot-sk-btn-row {
             grid-template-columns: 1fr;
@@ -858,15 +914,30 @@ _APP_CSS = """
         .st-key-ytbot_nav_tabs::-webkit-scrollbar {
             display: none;
         }
+        .st-key-ytbot_nav_tabs [data-testid="stButtonGroup"],
+        .st-key-ytbot_nav_tabs [data-baseweb="button-group"] {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scrollbar-width: none !important;
+            width: 100% !important;
+            gap: 2px !important;
+        }
         .st-key-ytbot_nav_tabs button {
+            flex: 1 0 auto !important;
             white-space: nowrap !important;
-            font-size: 0.82rem !important;
-            padding: 0.35rem 0.55rem !important;
+            font-size: 0.73rem !important;
+            padding: 0.28rem 0.38rem !important;
+            min-height: 36px !important;
         }
         button,
         a[data-testid="stBaseButton-primary"],
         a[data-testid="stBaseButton-secondary"] {
-            min-height: 44px;
+            min-height: 38px;
+        }
+        button[kind="primary"],
+        a[data-testid="stBaseButton-primary"] {
+            min-height: 42px;
         }
         #ytbot-scroll-top-btn {
             right: calc(16px + env(safe-area-inset-right, 0px));

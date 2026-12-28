@@ -235,6 +235,7 @@ function renderScheduleIntoElement(schedEl, slot, autoUploadEnabled) {
     else if (urgency === "tomorrow") schedCls += " ytq-schedule--tomorrow";
     schedEl.className = schedCls;
     const schedLabel = document.createElement("span");
+    schedLabel.className = "ytq-schedule-label";
     schedLabel.textContent = "Up: " + String(slot.uploadBase || "");
     schedEl.appendChild(schedLabel);
     if (slot.uploadCountdown && Number.isFinite(Number(slot.uploadTsMs))) {
@@ -413,6 +414,48 @@ function buildThumbElement(item) {
   return thumb;
 }
 
+function renderMetaIntoElement(metaWrap, item) {
+  if (!metaWrap) return;
+  const sigParts = [
+    String(item.recordedText || ""),
+    String(item.resolutionText || ""),
+    String(item.durationText || ""),
+    String(item.sizeText || ""),
+    String(item.locationName || ""),
+  ];
+  const sig = sigParts.join("|");
+  if (metaWrap.getAttribute("data-meta-sig") === sig) return;
+  metaWrap.setAttribute("data-meta-sig", sig);
+  metaWrap.textContent = "";
+
+  const tech = document.createElement("div");
+  tech.className = "ytq-meta-tech";
+  const specs = [
+    ["ytq-meta-date", item.recordedText],
+    ["ytq-meta-res", item.resolutionText],
+    ["ytq-meta-dur", item.durationText],
+    ["ytq-meta-size", item.sizeText],
+  ];
+  for (let i = 0; i < specs.length; i += 1) {
+    const val = String(specs[i][1] || "");
+    if (!val) continue;
+    const span = document.createElement("span");
+    span.className = "ytq-meta-item " + specs[i][0];
+    span.textContent = val;
+    tech.appendChild(span);
+  }
+  metaWrap.appendChild(tech);
+
+  const loc = String(item.locationName || "").trim();
+  if (loc) {
+    const locEl = document.createElement("div");
+    locEl.className = "ytq-location";
+    locEl.textContent = "📍 " + loc;
+    locEl.title = loc;
+    metaWrap.appendChild(locEl);
+  }
+}
+
 function updateCardElement(card, item, position, autoUploadEnabled) {
   const isNext = position === 1;
   card.classList.toggle("ytq-card--next", isNext);
@@ -428,13 +471,7 @@ function updateCardElement(card, item, position, autoUploadEnabled) {
     nameEl.textContent = filename;
     nameEl.title = filename;
   }
-  const metaParts = [item.recordedText, item.resolutionText, item.durationText, item.sizeText];
-  if (item.locationName) metaParts.push("📍 " + String(item.locationName));
-  const metaText = metaParts.filter(Boolean).join(" • ");
-  const meta = card.querySelector(".ytq-meta");
-  if (meta && meta.textContent !== metaText) {
-    meta.textContent = metaText;
-  }
+  renderMetaIntoElement(card.querySelector(".ytq-meta-wrap"), item);
 
   const rawUrl = String(item.driveUrl || "");
   const isSafeUrl = SAFE_HTTP_RE.test(rawUrl);
@@ -495,17 +532,15 @@ function buildCard(item, position, autoUploadEnabled) {
   titleRow.appendChild(nameEl);
   info.appendChild(titleRow);
 
-  const metaParts = [item.recordedText, item.resolutionText, item.durationText, item.sizeText];
-  if (item.locationName) metaParts.push("📍 " + String(item.locationName));
-  const meta = document.createElement("div");
-  meta.className = "ytq-meta";
-  meta.textContent = metaParts.filter(Boolean).join(" • ");
-  info.appendChild(meta);
+  const metaWrap = document.createElement("div");
+  metaWrap.className = "ytq-meta-wrap";
+  renderMetaIntoElement(metaWrap, item);
+  info.appendChild(metaWrap);
+  card.appendChild(info);
 
   const sched = document.createElement("div");
   renderScheduleIntoElement(sched, item, autoUploadEnabled);
-  info.appendChild(sched);
-  card.appendChild(info);
+  card.appendChild(sched);
 
   const actions = document.createElement("div");
   actions.className = "ytq-actions";

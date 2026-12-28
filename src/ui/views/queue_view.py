@@ -690,14 +690,12 @@ def _render_skipped_days_strip(
         return
     st.caption("⏭️ Übersprungene Tage (Klick zum Aufheben):")
     unskip_target: str | None = None
-    for row_start in range(0, len(active_skipped), 4):
-        chunk = active_skipped[row_start : row_start + 4]
-        cols = st.columns(4)
-        for col, iso_day in zip(cols, chunk, strict=False):
-            if col.button(
+    with st.container(horizontal=True, gap="small"):
+        for iso_day in active_skipped:
+            if st.button(
                 f"✖️ {format_iso_date_with_weekday(iso_day)}",
                 key=f"q_unskip_{iso_day}",
-                width="stretch",
+                width="content",
             ):
                 unskip_target = iso_day
     if unskip_target is not None:

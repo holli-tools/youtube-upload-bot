@@ -120,14 +120,15 @@ def render_history_view(
             if total_uploaded > len(uploaded)
             else str(total_uploaded)
         )
-        col_head, col_refresh = st.columns([4.4, 0.6], vertical_alignment="center")
-        col_head.subheader(f"Hochgeladene Videos ({count_label})")
-        if col_refresh.button(
-            "🔄",
-            key=f"ytbot_hist_refresh_{current_account.account_id}",
-            help="Historie & Aufrufe aktualisieren",
-            width="stretch",
-        ):
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            st.subheader(f"Hochgeladene Videos ({count_label})", width="stretch")
+            refresh_clicked = st.button(
+                "🔄",
+                key=f"ytbot_hist_refresh_{current_account.account_id}",
+                help="Historie & Aufrufe aktualisieren",
+                width="content",
+            )
+        if refresh_clicked:
             invalidate_history_cache(current_account.account_id)
             invalidate_youtube_views_cache(current_account.account_id)
             st.rerun()
@@ -173,8 +174,12 @@ def render_history_view(
                 col_info.markdown(
                     f'<div class="ytbot-hist-title" title="{html.escape(title, quote=True)}">'
                     f"{title_html}</div>"
-                    f'<div class="ytbot-hist-meta">⬆️ {html.escape(upload_str)} • '
-                    f"📅 {html.escape(rec_str)} • {kind_badge} • ⏱️ {html.escape(dur_str)}</div>",
+                    f'<div class="ytbot-hist-meta">'
+                    f'<span class="ytbot-meta-nowrap">⬆️ {html.escape(upload_str)}</span> • '
+                    f'<span class="ytbot-meta-nowrap">📅 {html.escape(rec_str)}</span> • '
+                    f'<span class="ytbot-meta-nowrap">{kind_badge}</span> • '
+                    f'<span class="ytbot-meta-nowrap">⏱️ {html.escape(dur_str)}</span>'
+                    f"</div>",
                     unsafe_allow_html=True,
                 )
 
