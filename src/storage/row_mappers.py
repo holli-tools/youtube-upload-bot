@@ -6,6 +6,7 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
+from src.config.constants import YOUTUBE_DEFAULT_CATEGORY_ID
 from src.domain.enums import (
     PrivacyStatus,
     RunStatus,
@@ -66,7 +67,7 @@ def row_to_upload_profile(row: Mapping[str, Any]) -> UploadProfile:
         selection_order=SelectionOrder(str(row.get("selection_order") or "oldest_first")),
         max_uploads_per_run=int(row.get("max_uploads_per_run") or 1),
         privacy_status=PrivacyStatus(str(row.get("privacy_status") or "public")),
-        category_id=str(row.get("category_id") or "22"),
+        category_id=str(row.get("category_id") or YOUTUBE_DEFAULT_CATEGORY_ID),
         made_for_kids=bool(int(row.get("made_for_kids", 0))),
         language=str(row.get("language") or "en"),
         required_hashtags=_parse_json_tuple(row.get("required_hashtags_json")),

@@ -27,7 +27,11 @@ from src.domain.exceptions import YouTubeUploadError
 from src.domain.models import UploadResult
 from src.domain.schemas import GeneratedVideoMetadata
 from src.security.google_oauth import GoogleOAuthCredentialProvider
-from src.security.sanitization import sanitize_youtube_description, sanitize_youtube_title
+from src.security.sanitization import (
+    normalize_youtube_playlist_id,
+    sanitize_youtube_description,
+    sanitize_youtube_title,
+)
 
 logger = logging.getLogger(__name__)
 _RETRIABLE_STATUS_CODES = {429, 500, 502, 503, 504}
@@ -136,6 +140,7 @@ class YouTubeUploaderClient:
         metadata: GeneratedVideoMetadata,
         privacy_status: PrivacyStatus = PrivacyStatus.PUBLIC,
         category_id: str = YOUTUBE_DEFAULT_CATEGORY_ID,
+        default_language: str = "en",
         made_for_kids: bool = False,
         is_short: bool = True,
     ) -> UploadResult:
@@ -146,14 +151,20 @@ class YouTubeUploaderClient:
         clean_title = sanitize_youtube_title(metadata.title)
         clean_description = sanitize_youtube_description(metadata.description)
         packed_tags = _pack_tags(metadata.tags)
+        clean_lang = (default_language or "").strip()
+
+        snippet_body: dict[str, Any] = {
+            "title": clean_title,
+            "description": clean_description,
+            "tags": packed_tags,
+            "categoryId": category_id or YOUTUBE_DEFAULT_CATEGORY_ID,
+        }
+        if clean_lang:
+            snippet_body["defaultLanguage"] = clean_lang
+            snippet_body["defaultAudioLanguage"] = clean_lang
 
         request_body: dict[str, Any] = {
-            "snippet": {
-                "title": clean_title,
-                "description": clean_description,
-                "tags": packed_tags,
-                "categoryId": category_id or YOUTUBE_DEFAULT_CATEGORY_ID,
-            },
+            "snippet": snippet_body,
             "status": {
                 "privacyStatus": privacy_status.value,
                 "selfDeclaredMadeForKids": bool(made_for_kids),
@@ -191,6 +202,32 @@ class YouTubeUploaderClient:
             tags=tuple(packed_tags),
             privacy_status=privacy_status,
         )
+
+    def add_video_to_playlist(self, video_id: str, playlist_id: str) -> bool:
+        """Fügt ein hochgeladenes Video best-effort zu einer Ziel-Playlist hinzu."""
+        clean_vid = (video_id or "").strip()
+        clean_pl = normalize_youtube_playlist_id(playlist_id)
+        if not clean_vid or not clean_pl:
+            return False
+        service = self._get_service()
+        body = {
+            "snippet": {
+                "playlistId": clean_pl,
+                "resourceId": {"kind": "youtube#video", "videoId": clean_vid},
+            }
+        }
+        try:
+            service.playlistItems().insert(part="snippet", body=body).execute()
+        except HttpError as exc:
+            logger.warning(
+                "Playlist-Zuordnung für %s -> %s übersprungen (HTTP %s; evtl. Konto neu verbinden).",
+                clean_vid,
+                clean_pl,
+                getattr(exc.resp, "status", "error"),
+            )
+            return False
+        logger.info("Video %s automatisch zur Playlist %s hinzugefügt.", clean_vid, clean_pl)
+        return True
 
     @staticmethod
     def _execute_resumable_with_retry(request: Any) -> dict[str, Any]:

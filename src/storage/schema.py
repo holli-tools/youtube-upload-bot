@@ -22,7 +22,7 @@ SCHEMA_STATEMENTS: tuple[str, ...] = (
         selection_order TEXT NOT NULL DEFAULT 'oldest_first',
         max_uploads_per_run INTEGER NOT NULL DEFAULT 1,
         privacy_status TEXT NOT NULL DEFAULT 'public',
-        category_id TEXT NOT NULL DEFAULT '22',
+        category_id TEXT NOT NULL DEFAULT '19',
         made_for_kids INTEGER NOT NULL DEFAULT 0,
         language TEXT NOT NULL DEFAULT 'en',
         required_hashtags_json TEXT NOT NULL DEFAULT '[]',

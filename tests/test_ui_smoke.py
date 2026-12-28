@@ -1226,11 +1226,21 @@ def test_settings_view_allowlist_validation_and_save_apptest(
     assert not app.exception
     assert any("Ungültige E-Mail-Adresse" in err.value for err in app.error)
 
-    # 3. Gültige Allowlist speichern -> global in DB + Lock-Caption aktiv
+    # 3. Gültige Allowlist + Auto-Playlists speichern -> global Allowlist & kontospezifische Playlists
     allow_input = next(
         ti for ti in app.text_input if ti.label == "Erlaubte Google-Konten (Allowlist)"
     )
     allow_input.set_value("owner@example.com, second@example.com")
+    shorts_pl_input = next(
+        ti for ti in app.text_input if ti.label == "Shorts-Playlist (ID/URL)"
+    )
+    shorts_pl_input.set_value(
+        "https://www.youtube.com/playlist?list=PL1234567890abcdef1234567890shorts"
+    )
+    std_pl_input = next(
+        ti for ti in app.text_input if ti.label == "Standard-Playlist (ID/URL)"
+    )
+    std_pl_input.set_value("PL1234567890abcdef1234567890stdvid")
     next(b for b in app.button if b.label == "💾 Speichern").click()
     app.run(timeout=15)
     assert not app.exception
@@ -1238,8 +1248,14 @@ def test_settings_view_allowlist_validation_and_save_apptest(
 
     check_repo = create_repository(base)
     try:
-        loaded = check_repo.load_runtime_settings(base)
+        loaded = check_repo.load_runtime_settings(base, account_id="acc_allow_ui")
         assert loaded.allowed_google_emails == ("owner@example.com", "second@example.com")
+        assert loaded.shorts_playlist_id == "PL1234567890abcdef1234567890shorts"
+        assert loaded.standard_playlist_id == "PL1234567890abcdef1234567890stdvid"
+        # Strict account isolation: anderes Konto erbt Playlists nicht
+        other = check_repo.load_runtime_settings(base, account_id="acc_other")
+        assert other.shorts_playlist_id == ""
+        assert other.standard_playlist_id == ""
     finally:
         check_repo.close()
     ui_app._get_shared_repository.clear()

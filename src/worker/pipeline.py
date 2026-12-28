@@ -17,7 +17,7 @@ from src.ai.metadata_generator import (
     compose_final_metadata,
     is_ai_brain_configured,
 )
-from src.config.constants import DEFAULT_SHORTS_MAX_DURATION
+from src.config.constants import DEFAULT_SHORTS_MAX_DURATION, YOUTUBE_DEFAULT_CATEGORY_ID
 from src.config.settings import AppSettings
 from src.domain.enums import (
     PrivacyStatus,
@@ -54,9 +54,10 @@ logger = logging.getLogger(__name__)
 
 _AUTO_SHORTS_PROMPT = (
     "Analyze the uploaded vertical video (audio and visuals) and create a punchy, "
-    "scroll-stopping YouTube Shorts title (no generic openers like 'Enjoying the...' or 'Nice view of...'), "
+    "scroll-stopping YouTube Shorts title (max 75 chars, plain text without #Shorts, hashtags, "
+    "or emojis; no generic openers like 'Enjoying the...' or 'Nice view of...'), "
     "a natural short description (1-2 vivid sentences), 3 to 5 relevant discoverable hashtags "
-    "(no generic spam tags like #viral, #fyp, or #trending), "
+    "(placed strictly in the hashtags list, no generic spam tags like #viral, #fyp, or #trending), "
     "and 5 to 8 specific lowercase search tags (including 2-3 word search phrases combining "
     "location, activity, and scene, e.g., 'galveston ferry', 'texas coast') in English. "
     "Capture the core action, mood, and setting without clickbait or false claims. If a concrete "
@@ -67,9 +68,10 @@ _AUTO_SHORTS_PROMPT = (
 
 _AUTO_STANDARD_PROMPT = (
     "Analyze the uploaded video (audio and visuals) and write a vivid, descriptive "
-    "YouTube title (avoid generic openers like 'Enjoying the...' or 'Nice view of...'), "
+    "YouTube title (max 75 chars, plain text without hashtags or emojis; avoid generic openers "
+    "like 'Enjoying the...' or 'Nice view of...'), "
     "an informative 2-3 sentence description, 3 to 5 relevant discoverable hashtags "
-    "(no generic spam tags like #viral, #fyp, or #trending), "
+    "(placed strictly in the hashtags list, no generic spam tags like #viral, #fyp, or #trending), "
     "and 5 to 8 specific lowercase search tags (including 2-3 word search phrases combining "
     "location, activity, and scene) in English without clickbait or false claims. "
     "If a concrete place name (city, island, beach, park, or landmark) is given in context or "
@@ -91,9 +93,14 @@ def is_video_short(video: VideoQueueItem) -> bool:
     return bool(is_portrait and within_limit)
 
 
-def build_auto_upload_profile(video: VideoQueueItem) -> tuple[UploadProfile, bool]:
+def build_auto_upload_profile(
+    video: VideoQueueItem,
+    *,
+    category_id: str = YOUTUBE_DEFAULT_CATEGORY_ID,
+) -> tuple[UploadProfile, bool]:
     """Erzeugt das automatische Standard-Profil: Shorts für Hochkant <=180s, sonst uneingeschränkt."""
     is_short = is_video_short(video)
+    resolved_cat = (category_id or YOUTUBE_DEFAULT_CATEGORY_ID).strip() or YOUTUBE_DEFAULT_CATEGORY_ID
     if is_short:
         return (
             UploadProfile(
@@ -108,11 +115,11 @@ def build_auto_upload_profile(video: VideoQueueItem) -> tuple[UploadProfile, boo
                 min_width=None,
                 min_height=None,
                 privacy_status=PrivacyStatus.PUBLIC,
-                category_id="22",
+                category_id=resolved_cat,
                 made_for_kids=False,
                 language="en",
                 required_hashtags=("#Shorts",),
-                default_tags=("shorts", "shortvideo"),
+                default_tags=("travel shorts", "YouTube Shorts", "aerial views"),
                 description_footer="",
                 ai_prompt=_AUTO_SHORTS_PROMPT,
             ),
@@ -132,11 +139,11 @@ def build_auto_upload_profile(video: VideoQueueItem) -> tuple[UploadProfile, boo
             min_width=None,
             min_height=None,
             privacy_status=PrivacyStatus.PUBLIC,
-            category_id="22",
+            category_id=resolved_cat,
             made_for_kids=False,
             language="en",
             required_hashtags=(),
-            default_tags=("video",),
+            default_tags=("travel video", "4K video", "aerial views"),
             description_footer="",
             ai_prompt=_AUTO_STANDARD_PROMPT,
         ),
@@ -587,7 +594,10 @@ class UploadPipelineService:
                     effective_profile = explicit_profile
                     is_short = explicit_profile.orientation == VideoOrientation.PORTRAIT
                 else:
-                    effective_profile, is_short = build_auto_upload_profile(refreshed)
+                    effective_profile, is_short = build_auto_upload_profile(
+                        refreshed,
+                        category_id=self._settings.default_category_id,
+                    )
 
                 if self._repo.is_already_uploaded(
                     drive_file_id=refreshed.drive_file_id,
@@ -631,9 +641,17 @@ class UploadPipelineService:
                     metadata=metadata,
                     privacy_status=privacy,
                     category_id=effective_profile.category_id,
+                    default_language=effective_profile.language,
                     made_for_kids=effective_profile.made_for_kids,
                     is_short=is_short,
                 )
+                target_playlist_id = (
+                    self._settings.shorts_playlist_id
+                    if is_short
+                    else self._settings.standard_playlist_id
+                )
+                if target_playlist_id:
+                    self._add_to_playlist_safely(upload_res.video_id, target_playlist_id)
                 drive_trashed = self._trash_drive_copy_safely(refreshed.drive_file_id)
                 self._repo.mark_video_uploaded(
                     refreshed.id,
@@ -689,6 +707,21 @@ class UploadPipelineService:
                 exc,
             )
             return self._fallback_gen.generate(local_path, video, profile)
+
+    def _add_to_playlist_safely(self, video_id: str, playlist_id: str) -> bool:
+        add_fn = getattr(self._youtube, "add_video_to_playlist", None)
+        if not callable(add_fn):
+            return False
+        try:
+            return bool(add_fn(video_id, playlist_id))
+        except Exception as exc:
+            logger.warning(
+                "YouTube-Upload war erfolgreich, Auto-Playlist für '%s' -> '%s' übersprungen: %s",
+                video_id,
+                playlist_id,
+                exc,
+            )
+            return False
 
     def _trash_drive_copy_safely(self, drive_file_id: str) -> bool:
         try:
