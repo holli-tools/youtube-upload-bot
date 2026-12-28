@@ -30,20 +30,22 @@ profiles:
     selection_order: "oldest_first"
     max_uploads_per_run: 1
     privacy_status: "public"
-    category_id: "22"
+    category_id: "19"
     made_for_kids: false
     language: "en"
     required_hashtags:
       - "#Shorts"
     default_tags:
-      - "shorts"
-      - "shortvideo"
+      - "travel shorts"
+      - "YouTube Shorts"
+      - "aerial views"
     description_footer: ""
     ai_prompt: >-
       Analyze the uploaded vertical video (audio and visuals) and create an engaging,
-      concise YouTube Shorts title, a natural short description, and 4 to 6 relevant
-      discoverable hashtags in English. Capture the core action, mood, or location
-      without clickbait or false claims.
+      concise YouTube Shorts title (max 75 chars, plain text without #Shorts, hashtags,
+      or emojis), a natural 1-2 sentence description, and 4 to 6 relevant discoverable
+      hashtags in English. Capture the core action, mood, or location without clickbait
+      or false claims.
 
   landscape:
     display_name: "Standard Videos (Landscape)"
@@ -62,14 +64,16 @@ profiles:
     selection_order: "oldest_first"
     max_uploads_per_run: 1
     privacy_status: "public"
-    category_id: "22"
+    category_id: "19"
     made_for_kids: false
     language: "en"
     required_hashtags: []
     default_tags:
-      - "video"
+      - "travel video"
+      - "4K video"
+      - "aerial views"
     description_footer: ""
     ai_prompt: >-
       Analyze the uploaded landscape video (audio and visuals) and write a clear,
-      descriptive YouTube title, an informative 2-3 sentence description, and 4 to 8
-      relevant hashtags in English.
+      descriptive YouTube title (max 75 chars, plain text without hashtags or emojis),
+      an informative 2-3 sentence description, and 4 to 8 relevant hashtags in English.

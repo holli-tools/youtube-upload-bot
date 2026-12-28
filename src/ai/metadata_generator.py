@@ -56,7 +56,11 @@ from src.config.settings import AppSettings
 from src.domain.exceptions import LLMProviderError
 from src.domain.models import UploadProfile, VideoQueueItem
 from src.domain.schemas import GeneratedVideoMetadata, normalize_hashtag
-from src.security.sanitization import sanitize_youtube_description, sanitize_youtube_title
+from src.security.sanitization import (
+    sanitize_youtube_description,
+    sanitize_youtube_title,
+    strip_title_hashtags,
+)
 
 logger = logging.getLogger(__name__)
 _JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
@@ -177,7 +181,8 @@ def build_video_metadata_prompt(video: VideoQueueItem, profile: UploadProfile) -
         f"- Duration (seconds): {video.duration_seconds or 'unknown'}\n"
         f"- Target language: {profile.language}\n"
         f"- Required hashtags to include: {req_tags}\n"
-        f"Constraints: Title max 95 chars, no '<' or '>', hashtags as #Tag list. "
+        f"Constraints: Title max 75 chars, plain text without '<', '>', emojis, or hashtags "
+        f"(never put #Shorts in the title; place all hashtags strictly in the hashtags list). "
         f"If a filming location is known or clearly recognizable, include it naturally in both the title and description."
     )
 
@@ -222,7 +227,10 @@ def compose_final_metadata(
     video: VideoQueueItem,
 ) -> GeneratedVideoMetadata:
     """Wendet manuelle Overrides, Pflicht-Hashtags (`#Shorts`), Footer und Limits an."""
-    final_title = sanitize_youtube_title(video.title_override or raw.title)
+    raw_title_input = (
+        video.title_override if video.title_override else strip_title_hashtags(raw.title)
+    )
+    final_title = sanitize_youtube_title(raw_title_input)
     base_desc = (video.description_override or raw.description).strip()
 
     merged_hashtags: list[str] = []

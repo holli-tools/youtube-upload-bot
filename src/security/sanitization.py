@@ -5,7 +5,7 @@ from __future__ import annotations
 import ipaddress
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from src.config.constants import (
     ALLOWED_GOOGLE_MEDIA_HOST_SUFFIXES,
@@ -17,6 +17,8 @@ from src.domain.exceptions import InputValidationError
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _FILENAME_UNSAFE_RE = re.compile(r"[^A-Za-z0-9._-]+")
 _EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
+_PLAYLIST_ID_RE = re.compile(r"^[A-Za-z0-9_-]{10,64}$")
+_INLINE_HASHTAG_RE = re.compile(r"(?:^|\s)#[A-Za-z0-9_]+")
 
 
 def sanitize_filename(raw_name: str, fallback: str = "video.mp4") -> str:
@@ -96,6 +98,27 @@ def sanitize_youtube_text(raw_text: str, max_length: int, single_line: bool = Fa
     if single_line and max_length > 1:
         return cleaned[: max_length - 1].rstrip() + "…"
     return cleaned[:max_length].rstrip()
+
+
+def strip_title_hashtags(raw_title: str) -> str:
+    """Entfernt eingebettete `#Hashtags` (z. B. `#Shorts`) aus automatisch erzeugten Titeln."""
+    cleaned = _INLINE_HASHTAG_RE.sub(" ", str(raw_title or ""))
+    cleaned = " ".join(cleaned.split()).strip(" -|—–:,")
+    return cleaned or str(raw_title or "").strip()
+
+
+def normalize_youtube_playlist_id(raw_value: str) -> str:
+    """Extrahiert und validiert eine YouTube-Playlist-ID aus ID oder URL (leer = deaktiviert)."""
+    cleaned = (raw_value or "").strip()
+    if not cleaned:
+        return ""
+    if "://" in cleaned or "list=" in cleaned:
+        parsed = urlparse(cleaned)
+        list_vals = parse_qs(parsed.query).get("list") or []
+        candidate = list_vals[0].strip() if list_vals else ""
+    else:
+        candidate = cleaned
+    return candidate if _PLAYLIST_ID_RE.match(candidate) else ""
 
 
 def sanitize_youtube_title(raw_title: str) -> str:

@@ -21,9 +21,11 @@ from src.config.constants import (
     DEFAULT_SETTINGS_YAML_PATH,
     DEFAULT_SMTP_PORT,
     DEFAULT_STAGING_FOLDER_NAME,
+    YOUTUBE_DEFAULT_CATEGORY_ID,
 )
 from src.domain.enums import PrivacyStatus, SelectionOrder, VideoOrientation
 from src.domain.models import UploadProfile
+from src.security.sanitization import normalize_youtube_playlist_id
 
 
 def _read_streamlit_secrets() -> dict[str, Any]:
@@ -205,7 +207,7 @@ def _parse_default_profiles(yaml_data: dict[str, Any]) -> tuple[UploadProfile, .
                 selection_order=SelectionOrder(str(cfg.get("selection_order", "oldest_first"))),
                 max_uploads_per_run=int(cfg.get("max_uploads_per_run", 1)),
                 privacy_status=PrivacyStatus(str(cfg.get("privacy_status", "public"))),
-                category_id=str(cfg.get("category_id", "22")),
+                category_id=str(cfg.get("category_id", YOUTUBE_DEFAULT_CATEGORY_ID)),
                 made_for_kids=bool(cfg.get("made_for_kids", False)),
                 language=str(cfg.get("language", "en")),
                 required_hashtags=tuple(
@@ -262,6 +264,9 @@ class AppSettings:
     last_auto_upload_date: str = ""
     last_empty_notice_date: str = ""
     skipped_upload_dates: tuple[str, ...] = ()
+    default_category_id: str = YOUTUBE_DEFAULT_CATEGORY_ID
+    shorts_playlist_id: str = ""
+    standard_playlist_id: str = ""
     default_profiles: tuple[UploadProfile, ...] = field(default_factory=tuple)
 
     def get_resend_api_key_for_email(self, email: str) -> str:
@@ -418,5 +423,14 @@ def load_app_settings(
         ),
         last_auto_upload_date=_get_config_value("LAST_AUTO_UPLOAD_DATE", secrets_map),
         last_empty_notice_date=_get_config_value("LAST_EMPTY_NOTICE_DATE", secrets_map),
+        default_category_id=_get_config_value(
+            "YOUTUBE_DEFAULT_CATEGORY_ID", secrets_map, YOUTUBE_DEFAULT_CATEGORY_ID
+        ),
+        shorts_playlist_id=normalize_youtube_playlist_id(
+            _get_config_value("YOUTUBE_SHORTS_PLAYLIST_ID", secrets_map)
+        ),
+        standard_playlist_id=normalize_youtube_playlist_id(
+            _get_config_value("YOUTUBE_STANDARD_PLAYLIST_ID", secrets_map)
+        ),
         default_profiles=_parse_default_profiles(yaml_data),
     )

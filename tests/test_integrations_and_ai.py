@@ -176,6 +176,7 @@ def test_youtube_uploader_resumable_insert(tmp_path: Path) -> None:
     video_file.write_bytes(b"0000")
 
     captured_body: dict = {}
+    playlist_inserts: list[dict] = []
 
     class FakeInsertReq:
         def next_chunk(self) -> tuple[object, dict]:
@@ -186,7 +187,15 @@ def test_youtube_uploader_resumable_insert(tmp_path: Path) -> None:
             captured_body.update(body)
             return FakeInsertReq()
 
-    fake_service = SimpleNamespace(videos=lambda: FakeVideosResource())
+    class FakePlaylistItemsResource:
+        def insert(self, part: str, body: dict) -> object:
+            playlist_inserts.append(body)
+            return SimpleNamespace(execute=lambda: {"id": "pli_1"})
+
+    fake_service = SimpleNamespace(
+        videos=lambda: FakeVideosResource(),
+        playlistItems=lambda: FakePlaylistItemsResource(),
+    )
     uploader = YouTubeUploaderClient(_FakeCreds(), service=fake_service)  # type: ignore[arg-type]
     meta = GeneratedVideoMetadata(
         title="Morning Coffee <wow>",
@@ -198,7 +207,15 @@ def test_youtube_uploader_resumable_insert(tmp_path: Path) -> None:
     assert res.video_id == "yt_abc123"
     assert res.youtube_url == "https://youtube.com/shorts/yt_abc123"
     assert "<" not in captured_body["snippet"]["title"]
+    assert captured_body["snippet"]["categoryId"] == "19"
+    assert captured_body["snippet"]["defaultLanguage"] == "en"
+    assert captured_body["snippet"]["defaultAudioLanguage"] == "en"
     assert captured_body["status"]["selfDeclaredMadeForKids"] is False
+
+    assert uploader.add_video_to_playlist("yt_abc123", "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx") is True
+    assert playlist_inserts[0]["snippet"]["playlistId"] == "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx"
+    assert playlist_inserts[0]["snippet"]["resourceId"]["videoId"] == "yt_abc123"
+    assert uploader.add_video_to_playlist("yt_abc123", "bad!") is False
 
 
 def test_gemini_generator_uploads_calls_interactions_and_deletes_in_finally(tmp_path: Path) -> None:
@@ -278,6 +295,19 @@ def test_gemini_generator_uploads_calls_interactions_and_deletes_in_finally(tmp_
     assert overridden.title == "Manual Title"
     assert "#Shorts" in overridden.hashtags
     assert "#Custom" in overridden.hashtags
+
+    stripped_ai = compose_final_metadata(
+        GeneratedVideoMetadata(
+            title="Coastal Sunset #Shorts #Beach",
+            description="Golden hour over the waves.",
+            hashtags=["#Sunset"],
+            tags=["sunset"],
+        ),
+        profile,
+        VideoQueueItem(id="v3", drive_file_id="d3", filename="b.mp4"),
+    )
+    assert stripped_ai.title == "Coastal Sunset"
+    assert "#Shorts" in stripped_ai.hashtags
 
 
 def test_email_notifications_resend_mock(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -24,12 +24,14 @@ GOOGLE_REQUIRED_SCOPES: tuple[str, ...] = (
     "https://www.googleapis.com/auth/drive",
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 )
 GOOGLE_LEAST_PRIVILEGE_SCOPES: tuple[str, ...] = (
     "https://www.googleapis.com/auth/photospicker.mediaitems.readonly",
     "https://www.googleapis.com/auth/drive.file",
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 )
 GOOGLE_WEB_OAUTH_SCOPES: tuple[str, ...] = (
     "openid",
@@ -39,6 +41,7 @@ GOOGLE_WEB_OAUTH_SCOPES: tuple[str, ...] = (
     "https://www.googleapis.com/auth/drive",
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
 )
 
 ALLOWED_GOOGLE_MEDIA_HOST_SUFFIXES: tuple[str, ...] = (
@@ -71,7 +74,7 @@ DEFAULT_SHORTS_MAX_DURATION = 180.0
 YOUTUBE_MAX_TITLE_LENGTH = 100
 YOUTUBE_MAX_DESCRIPTION_LENGTH = 5000
 YOUTUBE_MAX_TAG_CHARS = 500
-YOUTUBE_DEFAULT_CATEGORY_ID = "22"
+YOUTUBE_DEFAULT_CATEGORY_ID = "19"
 YOUTUBE_UPLOAD_MAX_RETRIES = 3
 YOUTUBE_VIDEOS_LIST_MAX_IDS = 50
 YOUTUBE_VIEWS_CACHE_TTL_SECONDS = 900.0

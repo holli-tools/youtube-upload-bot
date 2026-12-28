@@ -36,6 +36,7 @@ from src.domain.exceptions import BotError
 from src.domain.models import GoogleAccountRecord
 from src.notifications.email_channel import EmailNotificationChannel
 from src.security.google_oauth import GoogleWebOAuthFlow
+from src.security.sanitization import normalize_youtube_playlist_id
 from src.security.token_expiry import (
     evaluate_token_expiry,
     format_expiry_timestamp_local,
@@ -365,6 +366,19 @@ def _render_runtime_settings_section(
                 e1, e2 = st.columns(2)
                 email_from = e1.text_input("Absender", value=settings.email_from)
                 streamlit_url = e2.text_input("App-URL", value=settings.streamlit_app_url)
+                p1, p2 = st.columns(2)
+                shorts_playlist_input = p1.text_input(
+                    "Shorts-Playlist (ID/URL)",
+                    value=settings.shorts_playlist_id,
+                    placeholder="PLD8tbuzeg...",
+                    help="Optional: Neue Shorts dieses Kontos automatisch in diese Playlist einfügen.",
+                )
+                standard_playlist_input = p2.text_input(
+                    "Standard-Playlist (ID/URL)",
+                    value=settings.standard_playlist_id,
+                    placeholder="PLD8tbuzeg...",
+                    help="Optional: Neue Langvideos dieses Kontos automatisch in diese Playlist einfügen.",
+                )
                 allowed_emails_input = st.text_input(
                     "Erlaubte Google-Konten (Allowlist)",
                     value=", ".join(settings.allowed_google_emails),
@@ -450,6 +464,15 @@ def _render_runtime_settings_section(
                 mail_status.error(allowlist_error)
                 return
 
+            clean_shorts_pl = normalize_youtube_playlist_id(shorts_playlist_input)
+            if shorts_playlist_input.strip() and not clean_shorts_pl:
+                mail_status.error("Ungültige Shorts-Playlist-ID oder URL.")
+                return
+            clean_standard_pl = normalize_youtube_playlist_id(standard_playlist_input)
+            if standard_playlist_input.strip() and not clean_standard_pl:
+                mail_status.error("Ungültige Standard-Playlist-ID oder URL.")
+                return
+
             repository.save_runtime_settings(
                 {
                     "auto_upload_enabled": "true" if auto_upload_enabled else "false",
@@ -462,6 +485,8 @@ def _render_runtime_settings_section(
                     "notify_on_error": "true" if notify_error else "false",
                     "notify_on_empty_queue": "true" if notify_empty else "false",
                     "streamlit_app_url": streamlit_url.strip().rstrip("/"),
+                    "shorts_playlist_id": clean_shorts_pl,
+                    "standard_playlist_id": clean_standard_pl,
                     "allowed_google_emails": ",".join(valid_allowlist),
                 },
                 account_id=current_account.account_id,

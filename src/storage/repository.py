@@ -30,6 +30,7 @@ from src.domain.models import (
     WebSessionRecord,
 )
 from src.security.crypto import decrypt_secret, encrypt_secret
+from src.security.sanitization import normalize_youtube_playlist_id
 from src.storage.executor import SqlExecutor
 from src.storage.row_mappers import (
     row_to_google_account,
@@ -61,6 +62,9 @@ _ACCOUNT_SCOPED_SETTINGS = frozenset(
         "notify_on_upload",
         "notify_on_error",
         "notify_on_empty_queue",
+        "default_category_id",
+        "shorts_playlist_id",
+        "standard_playlist_id",
     }
 )
 _STRICT_ACCOUNT_ONLY_SETTINGS = frozenset(
@@ -69,6 +73,8 @@ _STRICT_ACCOUNT_ONLY_SETTINGS = frozenset(
         "last_auto_upload_date",
         "last_empty_notice_date",
         "skipped_upload_dates",
+        "shorts_playlist_id",
+        "standard_playlist_id",
     }
 )
 logger = logging.getLogger(__name__)
@@ -1259,6 +1265,14 @@ class SqlBotRepository:
             ),
             skipped_upload_dates=parse_skipped_upload_dates(
                 _pick_str("skipped_upload_dates", "")
+            ),
+            default_category_id=_pick_str("default_category_id", base.default_category_id)
+            or base.default_category_id,
+            shorts_playlist_id=normalize_youtube_playlist_id(
+                _pick_str("shorts_playlist_id", base.shorts_playlist_id)
+            ),
+            standard_playlist_id=normalize_youtube_playlist_id(
+                _pick_str("standard_playlist_id", base.standard_playlist_id)
             ),
         )
 

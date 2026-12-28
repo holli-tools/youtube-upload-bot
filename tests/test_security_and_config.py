@@ -11,10 +11,12 @@ from src.security.crypto import decrypt_secret, encrypt_secret, generate_encrypt
 from src.security.sanitization import (
     get_safe_filepath,
     mask_email_for_log,
+    normalize_youtube_playlist_id,
     sanitize_display_url,
     sanitize_filename,
     sanitize_youtube_description,
     sanitize_youtube_title,
+    strip_title_hashtags,
     validate_email_address,
     validate_google_media_url,
     validate_picker_open_url,
@@ -53,6 +55,16 @@ def test_google_media_url_ssrf_whitelist() -> None:
 def test_youtube_and_email_sanitization() -> None:
     assert sanitize_youtube_title("Hello <script>World</script>   test") == "Hello scriptWorld/script test"
     assert len(sanitize_youtube_title("A" * 150)) == 100
+    assert strip_title_hashtags("Sunset Over Beach #Shorts #Travel") == "Sunset Over Beach"
+    assert normalize_youtube_playlist_id("PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx") == "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx"
+    assert (
+        normalize_youtube_playlist_id(
+            "https://www.youtube.com/playlist?list=PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx&si=abc"
+        )
+        == "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx"
+    )
+    assert normalize_youtube_playlist_id("not valid!!!") == ""
+    assert normalize_youtube_playlist_id("") == ""
     assert "<" not in sanitize_youtube_description("Desc <tag>")
     assert sanitize_display_url("javascript:alert(1)") == "#"
     assert sanitize_display_url("https://youtube.com/shorts/abc") == "https://youtube.com/shorts/abc"
@@ -71,5 +83,6 @@ def test_load_app_settings_defaults(tmp_path: Path, monkeypatch: pytest.MonkeyPa
         dotenv_path=tmp_path / "missing.env",
     )
     assert settings.gemini_model == "gemini-3.8-flash"
-    assert any(p.name == "shorts" and p.enabled for p in settings.default_profiles)
-    assert any(p.name == "landscape" and not p.enabled for p in settings.default_profiles)
+    assert settings.default_category_id == "19"
+    assert any(p.name == "shorts" and p.enabled and p.category_id == "19" for p in settings.default_profiles)
+    assert any(p.name == "landscape" and not p.enabled and p.category_id == "19" for p in settings.default_profiles)

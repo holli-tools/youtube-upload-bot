@@ -87,6 +87,8 @@ class _FakeDrive:
 class _FakeYouTube:
     def __init__(self) -> None:
         self.uploads: list[tuple[str, bool]] = []
+        self.upload_kwargs: list[dict[str, object]] = []
+        self.playlist_adds: list[tuple[str, str]] = []
 
     def upload_video(
         self,
@@ -99,6 +101,7 @@ class _FakeYouTube:
     ) -> UploadResult:
         vid_id = f"yt_{len(self.uploads) + 1}"
         self.uploads.append((vid_id, is_short))
+        self.upload_kwargs.append(dict(kwargs))
         url = (
             f"https://youtube.com/shorts/{vid_id}"
             if is_short
@@ -112,6 +115,10 @@ class _FakeYouTube:
             tags=tuple(metadata.tags),
             privacy_status=privacy_status,
         )
+
+    def add_video_to_playlist(self, video_id: str, playlist_id: str) -> bool:
+        self.playlist_adds.append((video_id, playlist_id))
+        return True
 
 
 class _FakeAI:
@@ -170,6 +177,8 @@ def test_full_pipeline_chronological_auto_shorts_and_unrestricted_landscape(
 ) -> None:
     monkeypatch.setenv("LOCAL_DB_PATH", str(tmp_path / "e2e.db"))  # type: ignore[attr-defined]
     monkeypatch.delenv("TURSO_URL", raising=False)  # type: ignore[attr-defined]
+    monkeypatch.setenv("YOUTUBE_SHORTS_PLAYLIST_ID", "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx")  # type: ignore[attr-defined]
+    monkeypatch.setenv("YOUTUBE_STANDARD_PLAYLIST_ID", "PLD8tbuzegHUjZOJBlK5LtLlF6GzSYbbnQ")  # type: ignore[attr-defined]
     settings = load_app_settings(yaml_path=Path("config/settings.yaml"), dotenv_path=None)
     repo = create_repository(settings)
 
@@ -240,6 +249,9 @@ def test_full_pipeline_chronological_auto_shorts_and_unrestricted_landscape(
         assert live_1.status == RunStatus.SUCCESS
         assert live_1.uploaded_count == 1
         assert yt.uploads == [("yt_1", True)]
+        assert yt.upload_kwargs[0]["category_id"] == "19"
+        assert yt.upload_kwargs[0]["default_language"] == "en"
+        assert yt.playlist_adds == [("yt_1", "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx")]
         assert drive.trashed == ["drv_2"]
 
         # Nur landscape_clip.mp4 bleibt noch in Queue
@@ -253,6 +265,10 @@ def test_full_pipeline_chronological_auto_shorts_and_unrestricted_landscape(
         )
         assert live_2.status == RunStatus.SUCCESS
         assert yt.uploads == [("yt_1", True), ("yt_2", False)]
+        assert yt.playlist_adds == [
+            ("yt_1", "PLD8tbuzegHUgXz9hmjcUc5ggBUR9KzpPx"),
+            ("yt_2", "PLD8tbuzegHUjZOJBlK5LtLlF6GzSYbbnQ"),
+        ]
         done_landscape = repo.get_video_by_id(queued[0].id)
         assert done_landscape is not None
         assert done_landscape.status == VideoQueueStatus.UPLOADED
