@@ -205,7 +205,7 @@ def render_upload_success_email(
         )
         header_row = (
             "<tr>"
-            f"<td style='font-size:13px;font-weight:600;color:#cbd5e1;vertical-align:middle;'>{dot}{safe_channel}</td>"
+            f"<td style='font-size:13px;font-weight:600;color:#cbd5e1;vertical-align:middle;'>{dot}{safe_channel}</td> "
             f"<td style='text-align:right;vertical-align:middle;white-space:nowrap;padding-left:10px;'>{badge_html}</td>"
             "</tr>"
         )
@@ -273,15 +273,11 @@ def render_upload_success_email(
         f"{dash_block}"
     )
 
-    preheader_parts = [format_label, f"Noch {max(0, int(remaining_in_queue))} in Queue"]
-    if channel_name:
-        preheader_parts.append(channel_name)
     return _wrap_email_card(
         body_html,
         accent_color=_YOUTUBE_RED,
         accent_background=_ACCENT_GRADIENT,
         max_width=520,
-        preheader=" · ".join(preheader_parts),
     )
 
 
@@ -316,7 +312,6 @@ def render_empty_queue_email(
         body_html,
         accent_color="#f2cc60",
         max_width=560,
-        preheader="Warteschlange ist leer – bitte neue Videos hinzufügen.",
     )
 
 
@@ -356,7 +351,6 @@ def render_run_error_email(
         body_html,
         accent_color="#ff7b72",
         max_width=560,
-        preheader=f"Upload-Fehler bei {target}",
     )
 
 
@@ -438,5 +432,4 @@ def render_token_expiry_reminder_email(
         body_html,
         accent_color=accent_color,
         max_width=560,
-        preheader=f"Google-Anmeldung ({remaining_label.strip() or 'bald'})",
     )

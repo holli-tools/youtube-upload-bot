@@ -300,7 +300,9 @@ def test_render_upload_success_email_with_short_and_standard_thumbnails() -> Non
     assert f"<img src='cid:{UPLOAD_THUMBNAIL_CID}'" in short_html
     assert "width='116'" in short_html
     assert "<a href='https://youtu.be/yt123' style='display:block;text-decoration:none;'><img" in short_html
-    assert "YouTube Short · Noch 12 in Queue · Drone - Travel" in short_html
+    assert short_html.count("Drone - Travel") == 1
+    assert short_html.count("YouTube Short") == 1
+    assert "display:none;max-height:0" not in short_html
     assert "data:image" not in short_html
 
     std_html = render_upload_success_email(
@@ -463,3 +465,21 @@ def test_harmonized_empty_and_error_emails_use_shared_card_shell() -> None:
     assert "<!DOCTYPE html>" in err_html
     assert "Quota exceeded" in err_html
     assert "run_42" in err_html
+    assert err_html.count("My Channel") == 1
+    assert "display:none;max-height:0" not in err_html
+    assert "display:none;max-height:0" not in empty_html
+
+
+def test_upload_success_email_does_not_duplicate_channel_name_or_format() -> None:
+    html_body = render_upload_success_email(
+        _sample_result(title="Exploring the Sydney 2000 Olympic Monument in Hyde Park"),
+        profile_name="standard",
+        remaining_in_queue=20,
+        dashboard_url="https://example.streamlit.app/?view=history",
+        channel_label="Helen and Holli (helen@example.com)",
+    )
+
+    assert html_body.count("Helen and Holli") == 1
+    assert html_body.count("Standard-Video") == 1
+    assert "display:none;max-height:0" not in html_body
+    assert "Helen and Holli</td> <td" in html_body
