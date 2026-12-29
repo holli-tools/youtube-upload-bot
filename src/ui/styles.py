@@ -1,4 +1,4 @@
-"""Zentrale Desktop- & Mobile-CSS-Styles im Creator-Studio-Obsidian-Designsystem."""
+"""Central desktop and mobile CSS styles with native Dark and Light theme tokens."""
 
 from __future__ import annotations
 
@@ -10,21 +10,318 @@ _APP_CSS = """
 
     :root {
         --ytbot-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --ytbot-bg: #0A0D14;
-        --ytbot-surface: rgba(17, 23, 38, 0.78);
-        --ytbot-surface-elevated: rgba(24, 32, 52, 0.82);
-        --ytbot-border: rgba(148, 163, 184, 0.14);
-        --ytbot-border-strong: rgba(148, 163, 184, 0.28);
-        --ytbot-text: #F8FAFC;
-        --ytbot-muted: #94A3B8;
-        --ytbot-accent: #FF2B4E;
-        --ytbot-accent-hover: #E11D48;
-        --ytbot-accent-soft: rgba(255, 43, 78, 0.16);
         --ytbot-radius: 14px;
         --ytbot-ease: cubic-bezier(0.22, 1, 0.36, 1);
         --ytbot-text-heading: 1.0625rem;
         --ytbot-text-body: 0.92rem;
         --ytbot-text-sm: 0.8rem;
+
+        /* Dark theme (default) */
+        --ytbot-bg: #0A0D14;
+        --ytbot-bg-glow-1: rgba(255, 43, 78, 0.085);
+        --ytbot-bg-glow-2: rgba(56, 189, 248, 0.05);
+        --ytbot-header-bg: rgba(10, 13, 20, 0.78);
+        --ytbot-surface: rgba(17, 23, 38, 0.78);
+        --ytbot-surface-elevated: rgba(24, 32, 52, 0.82);
+        --ytbot-border: rgba(148, 163, 184, 0.14);
+        --ytbot-border-strong: rgba(148, 163, 184, 0.28);
+        --ytbot-divider: rgba(148, 163, 184, 0.12);
+        --ytbot-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
+
+        --ytbot-text: #F8FAFC;
+        --ytbot-text-secondary: #E2E8F0;
+        --ytbot-text-subtle: #CBD5E1;
+        --ytbot-muted: #94A3B8;
+        --ytbot-placeholder: #94A3B8;
+        --ytbot-link: #60A5FA;
+        --ytbot-link-hover: #93C5FD;
+        --ytbot-title-hover: #FF8FA3;
+
+        --ytbot-accent: #FF2B4E;
+        --ytbot-accent-hover: #E11D48;
+        --ytbot-accent-soft: rgba(255, 43, 78, 0.16);
+        --ytbot-accent-border: rgba(255, 43, 78, 0.45);
+        --ytbot-accent-glow: rgba(255, 43, 78, 0.35);
+        --ytbot-primary-border: rgba(255, 143, 163, 0.28);
+        --ytbot-primary-shadow: 0 6px 18px rgba(255, 43, 78, 0.24);
+        --ytbot-primary-shadow-hover: 0 8px 24px rgba(255, 43, 78, 0.36);
+
+        --ytbot-btn-sec-bg: rgba(30, 41, 59, 0.56);
+        --ytbot-btn-sec-border: rgba(148, 163, 184, 0.22);
+        --ytbot-btn-sec-text: #E2E8F0;
+        --ytbot-btn-sec-hover-bg: rgba(51, 65, 85, 0.72);
+        --ytbot-btn-sec-hover-border: rgba(148, 163, 184, 0.38);
+        --ytbot-btn-sec-hover-text: #FFFFFF;
+
+        --ytbot-seg-track-bg: rgba(10, 13, 20, 0.62);
+        --ytbot-seg-text: #CBD5E1;
+        --ytbot-seg-active-bg: rgba(255, 43, 78, 0.16);
+        --ytbot-seg-active-border: rgba(255, 43, 78, 0.45);
+        --ytbot-seg-active-text: #FFFFFF;
+        --ytbot-seg-active-shadow: 0 2px 10px rgba(255, 43, 78, 0.14);
+
+        --ytbot-input-bg: rgba(10, 13, 20, 0.68);
+        --ytbot-input-border: rgba(148, 163, 184, 0.22);
+        --ytbot-input-border-hover: rgba(148, 163, 184, 0.42);
+        --ytbot-dropzone-bg: rgba(10, 13, 20, 0.52);
+        --ytbot-dropzone-border: rgba(148, 163, 184, 0.26);
+        --ytbot-dropzone-hover-bg: rgba(255, 43, 78, 0.05);
+
+        --ytbot-ver-bg: rgba(148, 163, 184, 0.10);
+        --ytbot-ver-border: rgba(148, 163, 184, 0.24);
+        --ytbot-ver-text: #CBD5E1;
+
+        --ytbot-pill-bg: rgba(30, 41, 59, 0.68);
+        --ytbot-pill-border: rgba(148, 163, 184, 0.20);
+        --ytbot-pill-text: #E2E8F0;
+        --ytbot-pill-done-bg: rgba(20, 83, 45, 0.28);
+        --ytbot-pill-done-border: rgba(74, 222, 128, 0.38);
+        --ytbot-pill-done-text: #BBF7D0;
+
+        --ytbot-cross-bg: rgba(56, 189, 248, 0.12);
+        --ytbot-cross-border: rgba(56, 189, 248, 0.35);
+        --ytbot-cross-text: #BAE6FD;
+
+        --ytbot-thumb-bg: rgba(10, 13, 20, 0.85);
+        --ytbot-thumb-border: rgba(148, 163, 184, 0.20);
+        --ytbot-thumb-empty-bg: rgba(255, 255, 255, 0.04);
+
+        --ytbot-fab-bg: rgba(17, 23, 38, 0.86);
+        --ytbot-fab-border: rgba(148, 163, 184, 0.28);
+        --ytbot-fab-text: #F8FAFC;
+        --ytbot-fab-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+        --ytbot-overlay-bg: rgba(10, 13, 20, 0.58);
+        --ytbot-overlay-card-bg: rgba(17, 23, 38, 0.94);
+        --ytbot-overlay-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        --ytbot-spinner-track: rgba(148, 163, 184, 0.35);
+
+        --ytbot-timer-warn: #FBBF24;
+        --ytbot-timer-due: #4ADE80;
+        --ytbot-danger-text: rgba(248, 113, 113, 0.9);
+        --ytbot-alert-bg: rgba(127, 29, 29, 0.96);
+        --ytbot-alert-border: rgba(248, 113, 113, 0.7);
+        --ytbot-alert-text: #FEF2F2;
+        --ytbot-alert-close: #FECACA;
+        --ytbot-alert-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+        --ytbot-sk-base: #1E293B;
+        --ytbot-sk-hi-mix: #F8FAFC;
+        --ytbot-views-sk-1: rgba(148, 163, 184, 0.10);
+        --ytbot-views-sk-2: rgba(148, 163, 184, 0.24);
+
+        /* Shadow DOM queue DnD tokens (inherited across Shadow boundary) */
+        --ytq-text: #F8FAFC;
+        --ytq-text-secondary: #E2E8F0;
+        --ytq-text-subtle: #CBD5E1;
+        --ytq-muted: #94A3B8;
+        --ytq-card-bg: rgba(17, 23, 38, 0.84);
+        --ytq-card-hover-bg: rgba(23, 31, 50, 0.92);
+        --ytq-card-border: rgba(148, 163, 184, 0.14);
+        --ytq-card-hover-border: rgba(148, 163, 184, 0.28);
+        --ytq-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 16px rgba(0, 0, 0, 0.22);
+        --ytq-card-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.32);
+        --ytq-next-accent: #FF2B4E;
+        --ytq-next-bg: rgba(17, 23, 38, 0.92);
+        --ytq-next-glow: rgba(255, 43, 78, 0.13);
+        --ytq-next-border: rgba(255, 43, 78, 0.28);
+        --ytq-next-hover-border: rgba(255, 43, 78, 0.45);
+        --ytq-placeholder-bg: rgba(255, 43, 78, 0.05);
+        --ytq-placeholder-border: rgba(255, 43, 78, 0.55);
+        --ytq-floating-bg: rgba(23, 31, 50, 0.98);
+        --ytq-floating-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 43, 78, 0.55);
+        --ytq-grip-color: rgba(148, 163, 184, 0.55);
+        --ytq-grip-hover-bg: rgba(148, 163, 184, 0.12);
+        --ytq-grip-active: #FF8FA3;
+        --ytq-thumb-bg: rgba(10, 13, 20, 0.85);
+        --ytq-thumb-border: rgba(148, 163, 184, 0.18);
+        --ytq-badge-bg: rgba(148, 163, 184, 0.14);
+        --ytq-badge-border: rgba(148, 163, 184, 0.25);
+        --ytq-badge-text: #CBD5E1;
+        --ytq-sched-bg: rgba(30, 41, 59, 0.72);
+        --ytq-sched-border: rgba(148, 163, 184, 0.18);
+        --ytq-sched-text: #E2E8F0;
+        --ytq-today-bg: rgba(255, 43, 78, 0.14);
+        --ytq-today-border: rgba(255, 43, 78, 0.34);
+        --ytq-today-text: #FECDD3;
+        --ytq-tomorrow-bg: rgba(250, 204, 21, 0.13);
+        --ytq-tomorrow-border: rgba(250, 204, 21, 0.30);
+        --ytq-tomorrow-text: #FEF08A;
+        --ytq-timer-warn: #FBBF24;
+        --ytq-timer-due: #4ADE80;
+        --ytq-btn-bg: rgba(30, 41, 59, 0.58);
+        --ytq-btn-border: rgba(148, 163, 184, 0.22);
+        --ytq-btn-text: #CBD5E1;
+        --ytq-btn-hover-bg: rgba(51, 65, 85, 0.75);
+        --ytq-btn-hover-border: rgba(148, 163, 184, 0.42);
+        --ytq-btn-hover-text: #FFFFFF;
+        --ytq-danger-hover-bg: rgba(255, 43, 78, 0.16);
+        --ytq-danger-hover-border: rgba(255, 43, 78, 0.48);
+        --ytq-danger-hover-text: #FF8FA3;
+        --ytq-confirm-bg: rgba(255, 43, 78, 0.22);
+        --ytq-confirm-border: rgba(255, 43, 78, 0.55);
+        --ytq-confirm-text: #FECDD3;
+        --ytq-confirm-hover-bg: rgba(255, 43, 78, 0.34);
+        --ytq-confirm-hover-border: rgba(255, 43, 78, 0.78);
+        --ytq-confirm-hover-text: #FFFFFF;
+        --ytq-divider: rgba(148, 163, 184, 0.12);
+    }
+
+    :root[data-app-theme="light"] {
+        --ytbot-bg: #F8FAFC;
+        --ytbot-bg-glow-1: rgba(225, 29, 72, 0.055);
+        --ytbot-bg-glow-2: rgba(2, 132, 199, 0.055);
+        --ytbot-header-bg: rgba(248, 250, 252, 0.86);
+        --ytbot-surface: #FFFFFF;
+        --ytbot-surface-elevated: #F1F5F9;
+        --ytbot-border: rgba(15, 23, 42, 0.11);
+        --ytbot-border-strong: rgba(15, 23, 42, 0.22);
+        --ytbot-divider: rgba(15, 23, 42, 0.10);
+        --ytbot-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.06);
+
+        --ytbot-text: #0F172A;
+        --ytbot-text-secondary: #1E293B;
+        --ytbot-text-subtle: #334155;
+        --ytbot-muted: #475569;
+        --ytbot-placeholder: #64748B;
+        --ytbot-link: #0369A1;
+        --ytbot-link-hover: #075985;
+        --ytbot-title-hover: #BE123C;
+
+        --ytbot-accent: #E11D48;
+        --ytbot-accent-hover: #BE123C;
+        --ytbot-accent-soft: rgba(225, 29, 72, 0.11);
+        --ytbot-accent-border: rgba(225, 29, 72, 0.42);
+        --ytbot-accent-glow: rgba(225, 29, 72, 0.24);
+        --ytbot-primary-border: rgba(190, 18, 60, 0.35);
+        --ytbot-primary-shadow: 0 4px 14px rgba(225, 29, 72, 0.22);
+        --ytbot-primary-shadow-hover: 0 6px 20px rgba(225, 29, 72, 0.32);
+
+        --ytbot-btn-sec-bg: #FFFFFF;
+        --ytbot-btn-sec-border: rgba(15, 23, 42, 0.16);
+        --ytbot-btn-sec-text: #1E293B;
+        --ytbot-btn-sec-hover-bg: #F1F5F9;
+        --ytbot-btn-sec-hover-border: rgba(15, 23, 42, 0.28);
+        --ytbot-btn-sec-hover-text: #0F172A;
+
+        --ytbot-seg-track-bg: #E2E8F0;
+        --ytbot-seg-text: #334155;
+        --ytbot-seg-active-bg: #FFFFFF;
+        --ytbot-seg-active-border: rgba(225, 29, 72, 0.42);
+        --ytbot-seg-active-text: #9F1239;
+        --ytbot-seg-active-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(225, 29, 72, 0.08);
+
+        --ytbot-input-bg: #FFFFFF;
+        --ytbot-input-border: rgba(15, 23, 42, 0.18);
+        --ytbot-input-border-hover: rgba(15, 23, 42, 0.34);
+        --ytbot-dropzone-bg: #F8FAFC;
+        --ytbot-dropzone-border: rgba(15, 23, 42, 0.22);
+        --ytbot-dropzone-hover-bg: rgba(225, 29, 72, 0.04);
+
+        --ytbot-ver-bg: #F1F5F9;
+        --ytbot-ver-border: rgba(15, 23, 42, 0.14);
+        --ytbot-ver-text: #334155;
+
+        --ytbot-pill-bg: #F1F5F9;
+        --ytbot-pill-border: rgba(15, 23, 42, 0.14);
+        --ytbot-pill-text: #1E293B;
+        --ytbot-pill-done-bg: #DCFCE7;
+        --ytbot-pill-done-border: rgba(22, 101, 52, 0.30);
+        --ytbot-pill-done-text: #166534;
+
+        --ytbot-cross-bg: #E0F2FE;
+        --ytbot-cross-border: rgba(3, 105, 161, 0.30);
+        --ytbot-cross-text: #0369A1;
+
+        --ytbot-thumb-bg: #E2E8F0;
+        --ytbot-thumb-border: rgba(15, 23, 42, 0.14);
+        --ytbot-thumb-empty-bg: #F1F5F9;
+
+        --ytbot-fab-bg: rgba(255, 255, 255, 0.94);
+        --ytbot-fab-border: rgba(15, 23, 42, 0.18);
+        --ytbot-fab-text: #0F172A;
+        --ytbot-fab-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+
+        --ytbot-overlay-bg: rgba(248, 250, 252, 0.72);
+        --ytbot-overlay-card-bg: #FFFFFF;
+        --ytbot-overlay-card-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+        --ytbot-spinner-track: rgba(15, 23, 42, 0.16);
+
+        --ytbot-timer-warn: #92400E;
+        --ytbot-timer-due: #166534;
+        --ytbot-danger-text: #991B1B;
+        --ytbot-alert-bg: #FEF2F2;
+        --ytbot-alert-border: rgba(185, 28, 28, 0.45);
+        --ytbot-alert-text: #991B1B;
+        --ytbot-alert-close: #991B1B;
+        --ytbot-alert-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+
+        --ytbot-sk-base: #E2E8F0;
+        --ytbot-sk-hi-mix: #FFFFFF;
+        --ytbot-views-sk-1: rgba(15, 23, 42, 0.06);
+        --ytbot-views-sk-2: rgba(15, 23, 42, 0.14);
+
+        /* Shadow DOM queue DnD tokens (light) */
+        --ytq-text: #0F172A;
+        --ytq-text-secondary: #1E293B;
+        --ytq-text-subtle: #334155;
+        --ytq-muted: #475569;
+        --ytq-card-bg: #FFFFFF;
+        --ytq-card-hover-bg: #F8FAFC;
+        --ytq-card-border: rgba(15, 23, 42, 0.11);
+        --ytq-card-hover-border: rgba(15, 23, 42, 0.24);
+        --ytq-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06);
+        --ytq-card-hover-shadow: 0 4px 16px rgba(15, 23, 42, 0.10);
+        --ytq-next-accent: #E11D48;
+        --ytq-next-bg: #FFFFFF;
+        --ytq-next-glow: rgba(225, 29, 72, 0.07);
+        --ytq-next-border: rgba(225, 29, 72, 0.30);
+        --ytq-next-hover-border: rgba(225, 29, 72, 0.48);
+        --ytq-placeholder-bg: rgba(225, 29, 72, 0.06);
+        --ytq-placeholder-border: rgba(225, 29, 72, 0.55);
+        --ytq-floating-bg: #FFFFFF;
+        --ytq-floating-shadow: 0 18px 40px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(225, 29, 72, 0.45);
+        --ytq-grip-color: #64748B;
+        --ytq-grip-hover-bg: rgba(15, 23, 42, 0.07);
+        --ytq-grip-active: #BE123C;
+        --ytq-thumb-bg: #E2E8F0;
+        --ytq-thumb-border: rgba(15, 23, 42, 0.14);
+        --ytq-badge-bg: #F1F5F9;
+        --ytq-badge-border: rgba(15, 23, 42, 0.14);
+        --ytq-badge-text: #334155;
+        --ytq-sched-bg: #F1F5F9;
+        --ytq-sched-border: rgba(15, 23, 42, 0.14);
+        --ytq-sched-text: #1E293B;
+        --ytq-today-bg: #FFE4E6;
+        --ytq-today-border: rgba(190, 18, 60, 0.32);
+        --ytq-today-text: #9F1239;
+        --ytq-tomorrow-bg: #FEF3C7;
+        --ytq-tomorrow-border: rgba(146, 64, 14, 0.30);
+        --ytq-tomorrow-text: #92400E;
+        --ytq-timer-warn: #92400E;
+        --ytq-timer-due: #166534;
+        --ytq-btn-bg: #FFFFFF;
+        --ytq-btn-border: rgba(15, 23, 42, 0.16);
+        --ytq-btn-text: #334155;
+        --ytq-btn-hover-bg: #F1F5F9;
+        --ytq-btn-hover-border: rgba(15, 23, 42, 0.30);
+        --ytq-btn-hover-text: #0F172A;
+        --ytq-danger-hover-bg: #FFE4E6;
+        --ytq-danger-hover-border: rgba(190, 18, 60, 0.42);
+        --ytq-danger-hover-text: #991B1B;
+        --ytq-confirm-bg: #FEE2E2;
+        --ytq-confirm-border: rgba(185, 28, 28, 0.45);
+        --ytq-confirm-text: #991B1B;
+        --ytq-confirm-hover-bg: #FECACA;
+        --ytq-confirm-hover-border: rgba(185, 28, 28, 0.65);
+        --ytq-confirm-hover-text: #7F1D1D;
+        --ytq-divider: rgba(15, 23, 42, 0.10);
+    }
+
+    html.ytbot-theme-switching *,
+    html.ytbot-theme-switching *::before,
+    html.ytbot-theme-switching *::after {
+        transition: none !important;
     }
 
     html, body, [class*="stApp"] {
@@ -33,13 +330,13 @@ _APP_CSS = """
 
     [data-testid="stAppViewContainer"] {
         background:
-            radial-gradient(ellipse 75% 42% at 50% -10%, rgba(255, 43, 78, 0.085), transparent 72%),
-            radial-gradient(ellipse 55% 35% at 88% 0%, rgba(56, 189, 248, 0.05), transparent 70%),
+            radial-gradient(ellipse 75% 42% at 50% -10%, var(--ytbot-bg-glow-1), transparent 72%),
+            radial-gradient(ellipse 55% 35% at 88% 0%, var(--ytbot-bg-glow-2), transparent 70%),
             var(--ytbot-bg);
     }
 
     header[data-testid="stHeader"] {
-        background: rgba(10, 13, 20, 0.72) !important;
+        background: var(--ytbot-header-bg) !important;
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
     }
@@ -62,12 +359,12 @@ _APP_CSS = """
         padding-right: 1.5rem;
     }
 
-    /* Elevated Obsidian cards */
+    /* Elevated cards */
     div[data-testid="stVerticalBlockBorderWrapper"] {
         border-radius: var(--ytbot-radius);
         border: 1px solid var(--ytbot-border);
         background: var(--ytbot-surface);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.22);
+        box-shadow: var(--ytbot-card-shadow);
         transition: border-color 180ms var(--ytbot-ease), box-shadow 180ms var(--ytbot-ease);
     }
 
@@ -91,40 +388,53 @@ _APP_CSS = """
     button[kind="primary"],
     a[data-testid="stBaseButton-primary"] {
         background: linear-gradient(135deg, var(--ytbot-accent) 0%, var(--ytbot-accent-hover) 100%) !important;
-        border: 1px solid rgba(255, 143, 163, 0.28) !important;
+        border: 1px solid var(--ytbot-primary-border) !important;
         border-radius: 10px !important;
         font-weight: 600 !important;
-        box-shadow: 0 6px 18px rgba(255, 43, 78, 0.24) !important;
+        color: #FFFFFF !important;
+        box-shadow: var(--ytbot-primary-shadow) !important;
         transition: transform 150ms var(--ytbot-ease), box-shadow 150ms var(--ytbot-ease), filter 150ms ease !important;
+    }
+
+    button[kind="primary"] p,
+    button[kind="primary"] span,
+    a[data-testid="stBaseButton-primary"] p,
+    a[data-testid="stBaseButton-primary"] span {
+        color: #FFFFFF !important;
     }
 
     button[kind="primary"]:hover,
     a[data-testid="stBaseButton-primary"]:hover {
         filter: brightness(1.06);
-        box-shadow: 0 8px 24px rgba(255, 43, 78, 0.36) !important;
+        box-shadow: var(--ytbot-primary-shadow-hover) !important;
         transform: translateY(-1px);
     }
 
     button[kind="secondary"],
     a[data-testid="stBaseButton-secondary"] {
-        background: rgba(30, 41, 59, 0.56) !important;
-        border: 1px solid rgba(148, 163, 184, 0.22) !important;
+        background: var(--ytbot-btn-sec-bg) !important;
+        border: 1px solid var(--ytbot-btn-sec-border) !important;
         border-radius: 10px !important;
         font-weight: 500 !important;
-        color: #E2E8F0 !important;
+        color: var(--ytbot-btn-sec-text) !important;
         transition: background 150ms ease, border-color 150ms ease, transform 150ms var(--ytbot-ease) !important;
+    }
+
+    button[kind="secondary"] p,
+    a[data-testid="stBaseButton-secondary"] p {
+        color: inherit !important;
     }
 
     button[kind="secondary"]:hover,
     a[data-testid="stBaseButton-secondary"]:hover {
-        background: rgba(51, 65, 85, 0.72) !important;
-        border-color: rgba(148, 163, 184, 0.38) !important;
-        color: #FFFFFF !important;
+        background: var(--ytbot-btn-sec-hover-bg) !important;
+        border-color: var(--ytbot-btn-sec-hover-border) !important;
+        color: var(--ytbot-btn-sec-hover-text) !important;
     }
 
     /* Modern segmented control track */
     div[data-testid="stSegmentedControl"] {
-        background: rgba(10, 13, 20, 0.62);
+        background: var(--ytbot-seg-track-bg);
         border: 1px solid var(--ytbot-border);
         border-radius: 12px;
         padding: 3px;
@@ -134,42 +444,52 @@ _APP_CSS = """
         border-radius: 9px !important;
         font-weight: 600 !important;
         border-color: transparent !important;
+        color: var(--ytbot-seg-text) !important;
         transition: background 160ms var(--ytbot-ease), color 160ms ease !important;
+    }
+
+    div[data-testid="stSegmentedControl"] button p {
+        color: inherit !important;
     }
 
     div[data-testid="stSegmentedControl"] button[aria-pressed="true"],
     div[data-testid="stSegmentedControl"] button[aria-checked="true"],
     div[data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] {
-        background: var(--ytbot-accent-soft) !important;
-        border: 1px solid rgba(255, 43, 78, 0.45) !important;
-        color: #FFFFFF !important;
-        box-shadow: 0 2px 10px rgba(255, 43, 78, 0.14);
+        background: var(--ytbot-seg-active-bg) !important;
+        border: 1px solid var(--ytbot-seg-active-border) !important;
+        color: var(--ytbot-seg-active-text) !important;
+        box-shadow: var(--ytbot-seg-active-shadow);
     }
 
     /* Inputs & file uploader */
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div {
-        background: rgba(10, 13, 20, 0.68) !important;
-        border-color: rgba(148, 163, 184, 0.22) !important;
+        background: var(--ytbot-input-bg) !important;
+        border-color: var(--ytbot-input-border) !important;
         border-radius: 10px !important;
     }
 
     div[data-baseweb="select"] > div:hover,
     div[data-baseweb="input"] > div:hover {
-        border-color: rgba(148, 163, 184, 0.42) !important;
+        border-color: var(--ytbot-input-border-hover) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--ytbot-placeholder) !important;
     }
 
     section[data-testid="stFileUploaderDropzone"] {
-        background: rgba(10, 13, 20, 0.52) !important;
-        border: 1.5px dashed rgba(148, 163, 184, 0.26) !important;
+        background: var(--ytbot-dropzone-bg) !important;
+        border: 1.5px dashed var(--ytbot-dropzone-border) !important;
         border-radius: 12px !important;
         padding: 0.9rem 1rem !important;
         transition: border-color 160ms ease, background 160ms ease !important;
     }
 
     section[data-testid="stFileUploaderDropzone"]:hover {
-        border-color: rgba(255, 43, 78, 0.55) !important;
-        background: rgba(255, 43, 78, 0.05) !important;
+        border-color: var(--ytbot-accent-border) !important;
+        background: var(--ytbot-dropzone-hover-bg) !important;
     }
 
     /* Hide native Streamlit skeleton flashes and header anchors */
@@ -201,7 +521,8 @@ _APP_CSS = """
 
     /* Zero-height Components v2 bridges */
     div[data-testid="stElementContainer"]:has(.ytbot-nav-bridge),
-    div[data-testid="stElementContainer"]:has(.ytbot-floating-top-bridge) {
+    div[data-testid="stElementContainer"]:has(.ytbot-floating-top-bridge),
+    div[data-testid="stElementContainer"]:has(.ytbot-theme-sync-bridge) {
         display: none !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -217,16 +538,16 @@ _APP_CSS = """
         width: 44px;
         height: 44px;
         border-radius: 999px;
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        background: rgba(17, 23, 38, 0.86);
+        border: 1px solid var(--ytbot-fab-border);
+        background: var(--ytbot-fab-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        color: #F8FAFC;
+        color: var(--ytbot-fab-text);
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        box-shadow: var(--ytbot-fab-shadow);
         opacity: 0;
         transform: translateY(12px) scale(0.94);
         pointer-events: none;
@@ -246,8 +567,9 @@ _APP_CSS = """
 
     #ytbot-scroll-top-btn:hover {
         background: linear-gradient(135deg, var(--ytbot-accent) 0%, var(--ytbot-accent-hover) 100%);
-        border-color: rgba(255, 143, 163, 0.55);
-        box-shadow: 0 12px 30px rgba(255, 43, 78, 0.42);
+        border-color: var(--ytbot-primary-border);
+        color: #FFFFFF;
+        box-shadow: var(--ytbot-primary-shadow-hover);
         transform: translateY(-2px) scale(1.03);
     }
 
@@ -306,10 +628,10 @@ _APP_CSS = """
     }
 
     .ytbot-sk-wrap[aria-busy="true"] {
-        --ytbot-sk-tone: #1E293B;
-        --ytbot-sk-tone: color-mix(in oklab, #1E293B 84%, #F8FAFC);
-        --ytbot-sk-hi: #334155;
-        --ytbot-sk-hi: color-mix(in oklab, #1E293B 66%, #F8FAFC);
+        --ytbot-sk-tone: var(--ytbot-sk-base);
+        --ytbot-sk-tone: color-mix(in oklab, var(--ytbot-sk-base) 84%, var(--ytbot-sk-hi-mix));
+        --ytbot-sk-hi: var(--ytbot-sk-hi-mix);
+        --ytbot-sk-hi: color-mix(in oklab, var(--ytbot-sk-base) 66%, var(--ytbot-sk-hi-mix));
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
@@ -371,9 +693,9 @@ _APP_CSS = """
     .ytbot-sk-line--short { width: 42%; }
 
     .st-key-ytbot_nav_tabs button.ytbot-nav-pending-active {
-        background: var(--ytbot-accent-soft) !important;
-        border-color: rgba(255, 43, 78, 0.55) !important;
-        color: #FFFFFF !important;
+        background: var(--ytbot-seg-active-bg) !important;
+        border-color: var(--ytbot-accent-border) !important;
+        color: var(--ytbot-seg-active-text) !important;
     }
 
     .st-key-ytbot_nav_tabs button.ytbot-nav-pending-prev {
@@ -452,10 +774,19 @@ _APP_CSS = """
         letter-spacing: -0.02em !important;
         line-height: 1.25 !important;
         margin-bottom: 0.15rem !important;
+        color: var(--ytbot-text);
     }
 
     p, li, div[data-testid="stMarkdownContainer"] {
         font-size: var(--ytbot-text-body);
+    }
+
+    div[data-testid="stMarkdownContainer"] a {
+        color: var(--ytbot-link);
+    }
+
+    div[data-testid="stMarkdownContainer"] a:hover {
+        color: var(--ytbot-link-hover);
     }
 
     div[data-testid="stCaptionContainer"],
@@ -496,7 +827,7 @@ _APP_CSS = """
         color: #FFFFFF;
         font-size: 0.72rem;
         line-height: 1;
-        box-shadow: 0 4px 12px rgba(255, 43, 78, 0.35);
+        box-shadow: 0 4px 12px var(--ytbot-accent-glow);
     }
 
     .ytbot-ver {
@@ -505,9 +836,9 @@ _APP_CSS = """
         font-variant-numeric: tabular-nums;
         padding: 2px 8px;
         border-radius: 999px;
-        background: rgba(148, 163, 184, 0.10);
-        border: 1px solid rgba(148, 163, 184, 0.24);
-        color: #CBD5E1;
+        background: var(--ytbot-ver-bg);
+        border: 1px solid var(--ytbot-ver-border);
+        color: var(--ytbot-ver-text);
     }
 
     /* Schedule pill in Queue controls */
@@ -523,16 +854,16 @@ _APP_CSS = """
         font-size: 0.78rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        color: #E2E8F0;
-        background: rgba(30, 41, 59, 0.68);
-        border: 1px solid rgba(148, 163, 184, 0.20);
+        color: var(--ytbot-pill-text);
+        background: var(--ytbot-pill-bg);
+        border: 1px solid var(--ytbot-pill-border);
         margin: 0.2rem 0 0.7rem 0;
     }
 
     .ytbot-schedule-pill--done {
-        border-color: rgba(74, 222, 128, 0.38);
-        color: #BBF7D0;
-        background: rgba(20, 83, 45, 0.28);
+        border-color: var(--ytbot-pill-done-border);
+        color: var(--ytbot-pill-done-text);
+        background: var(--ytbot-pill-done-bg);
     }
 
     .ytbot-schedule-pill--paused {
@@ -551,9 +882,9 @@ _APP_CSS = """
         border-radius: 8px;
         font-size: var(--ytbot-text-sm);
         font-weight: 600;
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        color: #BAE6FD;
+        background: var(--ytbot-cross-bg);
+        border: 1px solid var(--ytbot-cross-border);
+        color: var(--ytbot-cross-text);
         margin: 0.25rem 0 0.5rem 0;
     }
 
@@ -566,8 +897,8 @@ _APP_CSS = """
         overflow: hidden;
         position: relative;
         text-decoration: none !important;
-        border: 1px solid rgba(148, 163, 184, 0.20);
-        background: rgba(10, 13, 20, 0.85);
+        border: 1px solid var(--ytbot-thumb-border);
+        background: var(--ytbot-thumb-bg);
         transition: transform 160ms var(--ytbot-ease), border-color 160ms var(--ytbot-ease);
     }
 
@@ -605,7 +936,7 @@ _APP_CSS = """
         align-items: center;
         justify-content: center;
         font-size: 1.15rem;
-        background: rgba(255, 255, 255, 0.04);
+        background: var(--ytbot-thumb-empty-bg);
         border: 1px solid var(--ytbot-border);
     }
 
@@ -615,7 +946,7 @@ _APP_CSS = """
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(10, 13, 20, 0.42);
+        background: rgba(10, 13, 20, 0.44);
         color: #FFFFFF;
         font-size: 0.92rem;
         opacity: 0;
@@ -646,7 +977,7 @@ _APP_CSS = """
     }
 
     .ytbot-hist-title-link:hover {
-        color: #FF8FA3 !important;
+        color: var(--ytbot-title-hover) !important;
         text-decoration: underline !important;
     }
 
@@ -665,7 +996,7 @@ _APP_CSS = """
         font-size: var(--ytbot-text-sm);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
-        color: #E2E8F0;
+        color: var(--ytbot-text-secondary);
         white-space: nowrap;
     }
 
@@ -681,9 +1012,9 @@ _APP_CSS = """
         border-radius: 6px;
         background: linear-gradient(
             90deg,
-            rgba(148, 163, 184, 0.10) 25%,
-            rgba(148, 163, 184, 0.24) 50%,
-            rgba(148, 163, 184, 0.10) 75%
+            var(--ytbot-views-sk-1) 25%,
+            var(--ytbot-views-sk-2) 50%,
+            var(--ytbot-views-sk-1) 75%
         );
         background-size: 200% 100%;
         animation: ytbot-shimmer 1.2s ease-in-out infinite;
@@ -696,7 +1027,7 @@ _APP_CSS = """
 
     .ytbot-hist-divider {
         border: none;
-        border-top: 1px solid rgba(148, 163, 184, 0.10);
+        border-top: 1px solid var(--ytbot-divider);
         margin: 8px 0;
     }
 
@@ -705,7 +1036,7 @@ _APP_CSS = """
         position: fixed;
         inset: 0;
         z-index: 999999;
-        background: rgba(10, 13, 20, 0.58);
+        background: var(--ytbot-overlay-bg);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
@@ -726,16 +1057,16 @@ _APP_CSS = """
         gap: 0.75rem;
         padding: 0.85rem 1.25rem;
         border-radius: 12px;
-        background: rgba(17, 23, 38, 0.94);
+        background: var(--ytbot-overlay-card-bg);
         border: 1px solid var(--ytbot-border-strong);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--ytbot-overlay-card-shadow);
     }
 
     .ytbot-busy-spinner {
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        border: 2.5px solid rgba(148, 163, 184, 0.35);
+        border: 2.5px solid var(--ytbot-spinner-track);
         border-top-color: var(--ytbot-accent);
         animation: ytbot-spin 0.75s linear infinite;
     }
@@ -743,7 +1074,7 @@ _APP_CSS = """
     .ytbot-busy-text {
         font-size: var(--ytbot-text-body);
         font-weight: 600;
-        color: #F8FAFC;
+        color: var(--ytbot-text);
     }
 
     @keyframes ytbot-spin {
@@ -759,25 +1090,29 @@ _APP_CSS = """
     }
 
     .ytbot-upload-hint a {
-        color: #60A5FA;
+        color: var(--ytbot-link);
         font-weight: 600;
         text-decoration: underline;
     }
 
+    .ytbot-upload-hint a:hover {
+        color: var(--ytbot-link-hover);
+    }
+
     .ytbot-upload-timer {
-        color: #FBBF24;
+        color: var(--ytbot-timer-warn);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
     }
 
     .ytbot-upload-timer--due {
-        color: #4ADE80;
+        color: var(--ytbot-timer-due);
     }
 
     .ytbot-upload-danger {
         font-size: 0.76rem;
         font-weight: 500;
-        color: rgba(248, 113, 113, 0.85);
+        color: var(--ytbot-danger-text);
         margin: 0.1rem 0 0.15rem 0;
         line-height: 1.35;
     }
@@ -805,18 +1140,18 @@ _APP_CSS = """
         gap: 0.75rem;
         padding: 0.85rem 1rem;
         border-radius: 10px;
-        background: rgba(127, 29, 29, 0.96);
-        border: 1px solid rgba(248, 113, 113, 0.7);
-        color: #FEF2F2;
+        background: var(--ytbot-alert-bg);
+        border: 1px solid var(--ytbot-alert-border);
+        color: var(--ytbot-alert-text);
         font-size: var(--ytbot-text-body);
         font-weight: 600;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--ytbot-alert-shadow);
     }
 
     .ytbot-batch-alert-close {
         background: transparent;
         border: none;
-        color: #FECACA;
+        color: var(--ytbot-alert-close);
         font-size: 1rem;
         font-weight: 700;
         cursor: pointer;

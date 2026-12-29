@@ -37,6 +37,7 @@ from src.ui.state import (
 )
 from src.ui.styles import inject_global_styles
 from src.ui.swr_cache import render_swr_poller, trigger_background_page_warmup
+from src.ui.theme_sync import render_theme_sync_bridge
 from src.ui.views.history_view import render_history_view
 from src.ui.views.queue_view import render_queue_view
 from src.ui.views.settings_view import render_settings_view
@@ -347,6 +348,7 @@ def run_streamlit_app() -> None:
         initial_sidebar_state="collapsed",
     )
     inject_global_styles()
+    render_theme_sync_bridge()
 
     base_settings = load_app_settings()
     ensure_app_cache_version(__version__)
