@@ -763,7 +763,7 @@ function attachPointerDrag(root, card) {
       };
       ghost.style.transition = "transform " + SETTLE_MS + "ms " + DRAG_EASE + ", box-shadow " + SETTLE_MS + "ms ease";
       ghost.style.transform = "translate3d(0, " + deltaY + "px, 0) scale(1)";
-      ghost.style.boxShadow = "0 4px 16px rgba(0, 0, 0, 0.22)";
+      ghost.style.boxShadow = "var(--ytq-card-shadow, 0 4px 16px rgba(0, 0, 0, 0.22))";
       ghost.addEventListener("transitionend", done, { once: true });
       window.setTimeout(done, SETTLE_MS + 40);
     };

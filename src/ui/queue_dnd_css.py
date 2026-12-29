@@ -7,7 +7,7 @@ QUEUE_DND_CSS = """
     display: block;
     width: 100%;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #F8FAFC;
+    color: var(--ytq-text, #F8FAFC);
     box-sizing: border-box;
     container-type: inline-size;
 }
@@ -36,9 +36,9 @@ QUEUE_DND_CSS = """
     gap: 5px 14px;
     padding: 12px 14px 12px 10px;
     border-radius: 14px;
-    background: rgba(17, 23, 38, 0.84);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 16px rgba(0, 0, 0, 0.22);
+    background: var(--ytq-card-bg, rgba(17, 23, 38, 0.84));
+    border: 1px solid var(--ytq-card-border, rgba(148, 163, 184, 0.14));
+    box-shadow: var(--ytq-card-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 16px rgba(0, 0, 0, 0.22));
     transition:
         transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -56,38 +56,40 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-card:hover {
-    border-color: rgba(148, 163, 184, 0.28);
-    background: rgba(23, 31, 50, 0.92);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.32);
+    border-color: var(--ytq-card-hover-border, rgba(148, 163, 184, 0.28));
+    background: var(--ytq-card-hover-bg, rgba(23, 31, 50, 0.92));
+    box-shadow: var(--ytq-card-hover-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.32));
 }
 
 .ytq-card--next {
-    border-left: 3px solid #FF2B4E;
+    border-left: 3px solid var(--ytq-next-accent, #FF2B4E);
     background:
-        radial-gradient(ellipse at 0% 50%, rgba(255, 43, 78, 0.13), transparent 58%),
-        rgba(17, 23, 38, 0.92);
-    border-color: rgba(255, 43, 78, 0.28);
-    border-left-color: #FF2B4E;
+        radial-gradient(ellipse at 0% 50%, var(--ytq-next-glow, rgba(255, 43, 78, 0.13)), transparent 58%),
+        var(--ytq-next-bg, rgba(17, 23, 38, 0.92));
+    border-color: var(--ytq-next-border, rgba(255, 43, 78, 0.28));
+    border-left-color: var(--ytq-next-accent, #FF2B4E);
 }
 
 .ytq-card--next:hover {
-    border-color: rgba(255, 43, 78, 0.45);
-    border-left-color: #FF2B4E;
+    border-color: var(--ytq-next-hover-border, rgba(255, 43, 78, 0.45));
+    border-left-color: var(--ytq-next-accent, #FF2B4E);
 }
 
 .ytq-card--placeholder {
-    opacity: 0.22;
-    border: 1.5px dashed rgba(255, 43, 78, 0.55);
-    background: rgba(255, 43, 78, 0.05);
+    opacity: 0.28;
+    border: 1.5px dashed var(--ytq-placeholder-border, rgba(255, 43, 78, 0.55));
+    background: var(--ytq-placeholder-bg, rgba(255, 43, 78, 0.05));
     box-shadow: none;
     pointer-events: none;
 }
 
 .ytq-card--floating {
-    box-shadow:
+    box-shadow: var(
+        --ytq-floating-shadow,
         0 20px 44px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(255, 43, 78, 0.55);
-    background: rgba(23, 31, 50, 0.98);
+        0 0 0 1px rgba(255, 43, 78, 0.55)
+    );
+    background: var(--ytq-floating-bg, rgba(23, 31, 50, 0.98));
     transform: scale(1.015);
     will-change: transform;
     cursor: grabbing;
@@ -101,20 +103,20 @@ QUEUE_DND_CSS = """
     min-width: 28px;
     min-height: 44px;
     border-radius: 8px;
-    color: rgba(148, 163, 184, 0.55);
+    color: var(--ytq-grip-color, rgba(148, 163, 184, 0.55));
     cursor: grab;
     touch-action: none;
     transition: color 140ms ease, background 140ms ease;
 }
 
 .ytq-grip:hover {
-    color: #F8FAFC;
-    background: rgba(148, 163, 184, 0.12);
+    color: var(--ytq-text, #F8FAFC);
+    background: var(--ytq-grip-hover-bg, rgba(148, 163, 184, 0.12));
 }
 
 .ytq-grip:active {
     cursor: grabbing;
-    color: #FF8FA3;
+    color: var(--ytq-grip-active, #FF8FA3);
 }
 
 .ytq-thumb {
@@ -128,19 +130,19 @@ QUEUE_DND_CSS = """
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
-    background: rgba(10, 13, 20, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: var(--ytq-thumb-bg, rgba(10, 13, 20, 0.85));
+    border: 1px solid var(--ytq-thumb-border, rgba(148, 163, 184, 0.18));
     text-decoration: none;
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
 }
 
 .ytq-thumb:hover {
     transform: scale(1.04);
-    border-color: rgba(255, 43, 78, 0.72);
+    border-color: var(--ytq-next-accent, #FF2B4E);
 }
 
 .ytq-thumb:focus-visible {
-    outline: 2px solid #FF2B4E;
+    outline: 2px solid var(--ytq-next-accent, #FF2B4E);
     outline-offset: 2px;
 }
 
@@ -230,21 +232,21 @@ QUEUE_DND_CSS = """
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     flex-shrink: 0;
-    background: rgba(148, 163, 184, 0.14);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    color: #CBD5E1;
+    background: var(--ytq-badge-bg, rgba(148, 163, 184, 0.14));
+    border: 1px solid var(--ytq-badge-border, rgba(148, 163, 184, 0.25));
+    color: var(--ytq-badge-text, #CBD5E1);
 }
 
 .ytq-badge--next {
-    background: rgba(148, 163, 184, 0.14);
-    border-color: rgba(148, 163, 184, 0.25);
-    color: #CBD5E1;
+    background: var(--ytq-badge-bg, rgba(148, 163, 184, 0.14));
+    border-color: var(--ytq-badge-border, rgba(148, 163, 184, 0.25));
+    color: var(--ytq-badge-text, #CBD5E1);
 }
 
 .ytq-filename {
     font-size: 0.94rem;
     font-weight: 600;
-    color: #F8FAFC;
+    color: var(--ytq-text, #F8FAFC);
     line-height: 1.25;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -259,7 +261,7 @@ QUEUE_DND_CSS = """
     overflow: hidden;
     font-size: 0.78rem;
     line-height: 1.35;
-    color: #94A3B8;
+    color: var(--ytq-muted, #94A3B8);
     font-variant-numeric: tabular-nums;
 }
 
@@ -310,9 +312,9 @@ QUEUE_DND_CSS = """
     font-size: 0.76rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #E2E8F0;
-    background: rgba(30, 41, 59, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: var(--ytq-sched-text, #E2E8F0);
+    background: var(--ytq-sched-bg, rgba(30, 41, 59, 0.72));
+    border: 1px solid var(--ytq-sched-border, rgba(148, 163, 184, 0.18));
 }
 
 .ytq-schedule-label {
@@ -323,31 +325,31 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-schedule--paused {
-    color: #94A3B8;
+    color: var(--ytq-muted, #94A3B8);
     font-weight: 500;
 }
 
 .ytq-schedule--today {
-    background: rgba(255, 43, 78, 0.14);
-    border-color: rgba(255, 43, 78, 0.34);
-    color: #FECDD3;
+    background: var(--ytq-today-bg, rgba(255, 43, 78, 0.14));
+    border-color: var(--ytq-today-border, rgba(255, 43, 78, 0.34));
+    color: var(--ytq-today-text, #FECDD3);
 }
 
 .ytq-schedule--tomorrow {
-    background: rgba(250, 204, 21, 0.13);
-    border-color: rgba(250, 204, 21, 0.30);
-    color: #FEF08A;
+    background: var(--ytq-tomorrow-bg, rgba(250, 204, 21, 0.13));
+    border-color: var(--ytq-tomorrow-border, rgba(250, 204, 21, 0.30));
+    color: var(--ytq-tomorrow-text, #FEF08A);
 }
 
 .ytq-timer {
-    color: #FBBF24;
+    color: var(--ytq-timer-warn, #FBBF24);
     font-weight: 700;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
 .ytq-timer--due {
-    color: #4ADE80;
+    color: var(--ytq-timer-due, #4ADE80);
 }
 
 .ytq-actions {
@@ -369,18 +371,18 @@ QUEUE_DND_CSS = """
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #CBD5E1;
-    background: rgba(30, 41, 59, 0.58);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: var(--ytq-btn-text, #CBD5E1);
+    background: var(--ytq-btn-bg, rgba(30, 41, 59, 0.58));
+    border: 1px solid var(--ytq-btn-border, rgba(148, 163, 184, 0.22));
     cursor: pointer;
     white-space: nowrap;
     transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
 }
 
 .ytq-btn:hover {
-    background: rgba(51, 65, 85, 0.75);
-    border-color: rgba(148, 163, 184, 0.42);
-    color: #FFFFFF;
+    background: var(--ytq-btn-hover-bg, rgba(51, 65, 85, 0.75));
+    border-color: var(--ytq-btn-hover-border, rgba(148, 163, 184, 0.42));
+    color: var(--ytq-btn-hover-text, #FFFFFF);
 }
 
 .ytq-btn:active {
@@ -388,20 +390,20 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-btn:focus-visible {
-    outline: 2px solid #FF2B4E;
+    outline: 2px solid var(--ytq-next-accent, #FF2B4E);
     outline-offset: 2px;
 }
 
 .ytq-btn--icon {
     width: 36px;
     padding: 0;
-    color: #94A3B8;
+    color: var(--ytq-muted, #94A3B8);
 }
 
 .ytq-btn--danger:hover {
-    background: rgba(255, 43, 78, 0.16);
-    border-color: rgba(255, 43, 78, 0.48);
-    color: #FF8FA3;
+    background: var(--ytq-danger-hover-bg, rgba(255, 43, 78, 0.16));
+    border-color: var(--ytq-danger-hover-border, rgba(255, 43, 78, 0.48));
+    color: var(--ytq-danger-hover-text, #FF8FA3);
 }
 
 .ytq-confirm-group {
@@ -411,15 +413,15 @@ QUEUE_DND_CSS = """
 }
 
 .ytq-btn--danger-confirm {
-    background: rgba(255, 43, 78, 0.22);
-    border-color: rgba(255, 43, 78, 0.55);
-    color: #FECDD3;
+    background: var(--ytq-confirm-bg, rgba(255, 43, 78, 0.22));
+    border-color: var(--ytq-confirm-border, rgba(255, 43, 78, 0.55));
+    color: var(--ytq-confirm-text, #FECDD3);
 }
 
 .ytq-btn--danger-confirm:hover {
-    background: rgba(255, 43, 78, 0.34);
-    border-color: rgba(255, 43, 78, 0.78);
-    color: #FFFFFF;
+    background: var(--ytq-confirm-hover-bg, rgba(255, 43, 78, 0.34));
+    border-color: var(--ytq-confirm-hover-border, rgba(255, 43, 78, 0.78));
+    color: var(--ytq-confirm-hover-text, #FFFFFF);
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -492,7 +494,7 @@ QUEUE_DND_CSS = """
     .ytq-actions {
         justify-content: space-between;
         padding-top: 7px;
-        border-top: 1px solid rgba(148, 163, 184, 0.1);
+        border-top: 1px solid var(--ytq-divider, rgba(148, 163, 184, 0.12));
     }
     .ytq-btn {
         min-height: 36px;
@@ -566,7 +568,7 @@ QUEUE_DND_CSS = """
     .ytq-actions {
         justify-content: space-between;
         padding-top: 7px;
-        border-top: 1px solid rgba(148, 163, 184, 0.1);
+        border-top: 1px solid var(--ytq-divider, rgba(148, 163, 184, 0.12));
     }
     .ytq-btn {
         min-height: 36px;
