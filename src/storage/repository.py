@@ -19,7 +19,7 @@ from src.config.constants import (
 )
 from src.config.settings import AppSettings, parse_allowed_google_emails
 from src.domain.enums import VideoQueueStatus
-from src.domain.exceptions import GoogleAuthError, StorageError
+from src.domain.exceptions import GoogleAuthError, InputValidationError, StorageError
 from src.domain.models import (
     DriveVideoFile,
     GoogleAccountRecord,
@@ -29,8 +29,12 @@ from src.domain.models import (
     VideoQueueItem,
     WebSessionRecord,
 )
-from src.security.crypto import decrypt_secret, encrypt_secret
-from src.security.sanitization import normalize_youtube_playlist_id
+from src.security.crypto import decrypt_secret, encrypt_secret, has_valid_encrypted_token_format
+from src.security.sanitization import (
+    is_reserved_test_email,
+    normalize_youtube_playlist_id,
+    validate_email_address,
+)
 from src.storage.executor import SqlExecutor
 from src.storage.row_mappers import (
     row_to_google_account,
@@ -118,6 +122,43 @@ class SqlBotRepository:
     def cache_identity(self) -> str | None:
         identity = getattr(self._executor, "cache_identity", None)
         return identity if isinstance(identity, str) and identity else None
+
+    def _validate_remote_account_write(self, account: GoogleAccountRecord) -> None:
+        """Blockiert Testkonten/unverschlüsselte Tokens auf dem Remote-Backend (Turso)."""
+        if not self.is_remote:
+            return
+        if not (account.account_id or "").strip():
+            raise StorageError(
+                "Leere account_id darf nicht in der Produktiv-Datenbank (Turso) gespeichert werden."
+            )
+        try:
+            validated_email = validate_email_address(account.email)
+        except InputValidationError as exc:
+            raise StorageError(f"Ungültige Konto-E-Mail für Produktiv-Datenbank: {exc}") from exc
+        if is_reserved_test_email(validated_email):
+            raise StorageError(
+                "Test-/Platzhalter-E-Mail-Adressen dürfen nicht in der "
+                "Produktiv-Datenbank (Turso) gespeichert werden."
+            )
+        if not has_valid_encrypted_token_format(account.encrypted_refresh_token):
+            raise StorageError(
+                "Ungültiges oder unverschlüsseltes OAuth-Token darf nicht in der "
+                "Produktiv-Datenbank (Turso) gespeichert werden."
+            )
+
+    def _validate_remote_setting_write(self, storage_key: str, value: str) -> None:
+        """Blockiert reservierte Test-E-Mails als `email_to` auf dem Remote-Backend."""
+        if not self.is_remote:
+            return
+        if (
+            (storage_key == "email_to" or storage_key.endswith(":email_to"))
+            and value.strip()
+            and is_reserved_test_email(value)
+        ):
+            raise StorageError(
+                "Test-/Platzhalter-E-Mail-Adressen dürfen nicht in der "
+                "Produktiv-Datenbank (Turso) gespeichert werden."
+            )
 
     def _ensure_schema(self) -> None:
         statements = [(stmt, ()) for stmt in SCHEMA_STATEMENTS]
@@ -999,6 +1040,7 @@ class SqlBotRepository:
         return str(res.rows[0]["value"]) if res.rows else default
 
     def set_setting(self, key: str, value: str) -> None:
+        self._validate_remote_setting_write(key, value)
         self._executor.execute(
             """
             INSERT INTO app_settings (key, value, updated_at)
@@ -1341,17 +1383,21 @@ class SqlBotRepository:
                 return f"acct:{clean_acct}:{key}"
             return key
 
-        statements = [
-            (
-                """
-                INSERT INTO app_settings (key, value, updated_at)
-                VALUES (?, ?, ?)
-                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
-                """,
-                (_storage_key(str(key)), str(value), now),
+        statements: list[tuple[str, Sequence[object]]] = []
+        for key, value in updates.items():
+            storage_key = _storage_key(str(key))
+            val_str = str(value)
+            self._validate_remote_setting_write(storage_key, val_str)
+            statements.append(
+                (
+                    """
+                    INSERT INTO app_settings (key, value, updated_at)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+                    """,
+                    (storage_key, val_str, now),
+                )
             )
-            for key, value in updates.items()
-        ]
         self._executor.execute_batch(statements)
 
     # --- Google OAuth Konten & PKCE-States ---
@@ -1442,6 +1488,7 @@ class SqlBotRepository:
         *,
         set_active: bool = True,
     ) -> None:
+        self._validate_remote_account_write(account)
         now = utc_now_iso()
         statements: list[tuple[str, Sequence[object]]] = []
         if set_active:
