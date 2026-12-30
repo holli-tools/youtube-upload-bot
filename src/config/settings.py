@@ -28,8 +28,15 @@ from src.domain.models import UploadProfile
 from src.security.sanitization import normalize_youtube_playlist_id
 
 
+def is_pytest_runtime() -> bool:
+    """Erkennt laufende Pytest-Ausführungen anhand von `PYTEST_CURRENT_TEST`."""
+    return bool(os.getenv("PYTEST_CURRENT_TEST"))
+
+
 def _read_streamlit_secrets() -> dict[str, Any]:
     """Liest optional `st.secrets` ohne Seiteneffekte auf `os.environ`."""
+    if is_pytest_runtime():
+        return {}
     prev_env = dict(os.environ)
     try:
         import streamlit as st
@@ -315,11 +322,25 @@ def load_app_settings(
     dotenv_path: str | Path | None = ".env",
 ) -> AppSettings:
     """Lädt Konfiguration aus `.env`, `settings.yaml`, Umgebung und `st.secrets`."""
-    if dotenv_path is not None:
+    # Explizite Umgebungs-Signale vor dem Laden der `.env` festhalten: Nur sie
+    # dürfen Turso abschalten, damit Test-/Preview-Läufe mit echter `.env`
+    # oder `secrets.toml` nicht versehentlich die Produktiv-DB treffen.
+    pre_env = dict(os.environ)
+    if dotenv_path is not None and not (
+        is_pytest_runtime() and Path(dotenv_path) == Path(".env")
+    ):
         load_dotenv(dotenv_path=dotenv_path, override=False)
 
     yaml_data = _load_yaml_settings(Path(yaml_path))
     secrets_map = _read_streamlit_secrets()
+
+    explicit_turso_val = (pre_env.get("TURSO_URL") or "").strip()
+    force_local_db = (
+        _parse_bool(pre_env.get("YTBOT_FORCE_LOCAL_DB"), False)
+        or is_pytest_runtime()
+        or ("TURSO_URL" in pre_env and not explicit_turso_val)
+        or (bool((pre_env.get("LOCAL_DB_PATH") or "").strip()) and not explicit_turso_val)
+    )
 
     raw_models = yaml_data.get("allowed_models")
     allowed_models = (
@@ -371,8 +392,8 @@ def load_app_settings(
         gemini_api_key=_get_config_value("GEMINI_API_KEY", secrets_map),
         gemini_model=gemini_model,
         allowed_models=allowed_models,
-        turso_url=_get_config_value("TURSO_URL", secrets_map),
-        turso_key=_get_config_value("TURSO_KEY", secrets_map),
+        turso_url="" if force_local_db else _get_config_value("TURSO_URL", secrets_map),
+        turso_key="" if force_local_db else _get_config_value("TURSO_KEY", secrets_map),
         local_db_path=_get_config_value("LOCAL_DB_PATH", secrets_map, DEFAULT_LOCAL_DB_PATH),
         allowed_google_emails=parse_allowed_google_emails(raw_allowed_emails),
         email_provider=_get_config_value("EMAIL_PROVIDER", secrets_map, "resend").lower(),
