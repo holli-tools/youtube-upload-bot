@@ -19,7 +19,7 @@ Streamlit Cloud Web-App (Desktop & Mobile-First Top-Bar)
    └─► Zeitplan & Non-Secret Settings je Google-Konto in Turso DB
 
 cron-job.org (`*/15 * * * *` -> GitHub `workflow_dispatch` mit `respect_schedule=true`)
-   ├─► Endpunkt: `POST https://api.github.com/repos/hschenke/youtube-upload-bot/actions/workflows/upload_videos.yaml/dispatches`
+   ├─► Endpunkt: `POST https://api.github.com/repos/holli-tools/youtube-upload-bot/actions/workflows/upload_videos.yaml/dispatches`
    ├─► Body: `{"ref":"main","inputs":{"respect_schedule":"true"}}`
    ├─► Prüft DB-Zeitplan je Kanal via `--check-due` und lädt einmal täglich zur konfigurierten Uhrzeit hoch
    ├─► ffprobe (Rotation-aware Hochkant/Querformat) + Thumbnail-Extraktion

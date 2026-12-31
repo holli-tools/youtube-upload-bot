@@ -371,12 +371,14 @@ def test_streamlit_apptest_renders_login_and_all_three_views(
         assert payloads[0]["isShort"] is True
         assert payloads[0]["filename"] == "queued_clip.mp4"
 
+        future_skip_date = (datetime.now(UTC) + timedelta(days=5)).date().isoformat()
+        today_iso = datetime.now(UTC).date().isoformat()
         parsed_skip = queue_dnd.parse_queue_dnd_event(
             {
                 "eventId": "evt_skip_1",
                 "type": "skip_day",
                 "videoId": q_items[0].id,
-                "dateIso": "2026-12-30",
+                "dateIso": future_skip_date,
             }
         )
         assert parsed_skip is not None
@@ -384,7 +386,7 @@ def test_streamlit_apptest_renders_login_and_all_three_views(
         assert queue_dnd.parse_queue_dnd_event({"type": "bad", "eventId": "e1"}) is None
         assert queue_dnd.parse_queue_dnd_event({"type": "reorder", "eventId": "e2", "order": []}) is None
 
-        check_repo.add_skipped_upload_date("acc_ui_1", "2026-12-30", min_keep_date="2026-12-25")
+        check_repo.add_skipped_upload_date("acc_ui_1", future_skip_date, min_keep_date=today_iso)
     finally:
         check_repo.close()
     ui_app._get_shared_repository.clear()

@@ -147,7 +147,7 @@ GERMAN_WEEKDAYS_SHORT: tuple[str, ...] = ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "S
 # --- Reverse Geocoding (OpenStreetMap Nominatim) ---
 NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse"
 GEOCODING_TIMEOUT_SECONDS = 10.0
-GEOCODING_USER_AGENT = "YouTubeUploadBot/0.8 (https://github.com/hschenke/youtube-upload-bot)"
+GEOCODING_USER_AGENT = "YouTubeUploadBot/0.8 (https://github.com/holli-tools/youtube-upload-bot)"
 GEOCODING_MIN_INTERVAL_SECONDS = 1.1
 GEOCODING_MAX_RETRIES = 2
 GEOCODING_RETRY_BACKOFF_SECONDS = 1.5
